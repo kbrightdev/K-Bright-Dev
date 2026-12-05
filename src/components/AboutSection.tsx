@@ -1,13 +1,26 @@
-import type { MouseEvent } from 'react';
+import { useRef, type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ABOUT_CONTENT, BRAND } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
+import { EASE_CINEMATIC, RevealBlock, useFinePointer } from './motion/MotionPrimitives';
 
 interface AboutSectionProps {
   onNavigate?: (path: string) => void;
 }
 
 export function AboutSection({ onNavigate }: AboutSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isFinePointer = useFinePointer();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const specY = useTransform(scrollYProgress, [0, 1], [28, -24]);
+
   const handleAboutLink = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
@@ -17,7 +30,11 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
   };
 
   return (
-    <section id="about" className="py-24 sm:py-28 bg-[#03060D] border-b border-[#111B36]">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative py-24 sm:py-28 bg-near-black border-b border-subtle-border overflow-x-clip"
+    >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-6">
@@ -27,52 +44,75 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
               title={ABOUT_CONTENT.headline}
             />
 
-            <div className="space-y-4 text-base sm:text-[1.0625rem] leading-[1.7] text-[#A7B4D1] max-w-2xl">
+            <div className="space-y-4 text-base leading-[1.7] font-normal text-secondary-light max-w-2xl">
               {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+                <RevealBlock key={idx} delay={0.08 + idx * 0.08} yOffset={16}>
+                  <p>{paragraph}</p>
+                </RevealBlock>
               ))}
             </div>
 
-            <div className="pt-2">
+            <RevealBlock delay={0.22} yOffset={12} className="pt-2">
               <a
                 href="/about/"
                 onClick={handleAboutLink}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#93C5FD] hover:text-white transition-colors"
+                data-cursor-text="Bio"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-dusty-blush hover:text-warm-ivory transition-colors underline-offset-4 hover:underline decoration-wine-red"
               >
                 <span>Read full profile &amp; development approach</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 text-soft-rose transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </div>
+            </RevealBlock>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-[#192950] bg-gradient-to-b from-[#081229] to-[#060D1E] p-7 sm:p-8 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)]">
-            <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#17264A]">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#60A5FA]">
-                  Developer Specification
-                </p>
-                <h3 className="mt-1.5 text-xl font-bold text-white">
-                  {BRAND.owner} · {BRAND.name}
-                </h3>
-              </div>
-              <span className="font-mono text-xs text-[#8CA0C9] tabular-nums">
-                Nigeria · Global
-              </span>
-            </div>
-
-            <dl className="divide-y divide-[#152242]">
-              {ABOUT_CONTENT.principles.map((item) => (
-                <div key={item.label} className="py-4 space-y-1">
-                  <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[#7D8FB5]">
-                    {item.label}
-                  </dt>
-                  <dd className="text-sm font-medium text-[#EEF3FF] leading-relaxed">
-                    {item.value}
-                  </dd>
+          <motion.div
+            style={!prefersReduced && isFinePointer ? { y: specY } : undefined}
+            className="lg:col-span-5"
+          >
+            <RevealBlock
+              delay={0.14}
+              yOffset={22}
+              className="rounded-xl border border-muted-rose/30 glass-card p-7 sm:p-8"
+            >
+              <div className="flex items-center justify-between gap-4 pb-6 border-b border-subtle-border">
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-dusty-blush">
+                    Developer Specification
+                  </p>
+                  <h3 className="mt-1.5 text-2xl font-medium tracking-tight text-warm-ivory">
+                    {BRAND.owner} · {BRAND.name}
+                  </h3>
                 </div>
-              ))}
-            </dl>
-          </div>
+                <span className="text-xs font-medium text-muted-text tabular-nums shrink-0">
+                  Nigeria · Global
+                </span>
+              </div>
+
+              <dl className="divide-y divide-subtle-border">
+                {ABOUT_CONTENT.principles.map((item, idx) => (
+                  <motion.div
+                    key={item.label}
+                    initial={prefersReduced ? false : { opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: 0.1 + idx * 0.06,
+                      ease: EASE_CINEMATIC,
+                    }}
+                    className="py-4 space-y-1"
+                  >
+                    <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-text">
+                      {item.label}
+                    </dt>
+                    <dd className="text-base font-normal text-warm-ivory leading-relaxed">
+                      {item.value}
+                    </dd>
+                  </motion.div>
+                ))}
+              </dl>
+            </RevealBlock>
+          </motion.div>
         </div>
       </div>
     </section>

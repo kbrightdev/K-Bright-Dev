@@ -2,6 +2,7 @@ import { BRAND } from '../data/portfolioData';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
+import { KineticHeadline, RevealBlock } from '../components/motion/MotionPrimitives';
 
 interface ContactPageProps {
   selectedPackageName: string;
@@ -19,17 +20,22 @@ export function ContactPage({
   const routeMeta = SEO_ROUTES['/contact/'];
 
   return (
-    <div className="bg-[#03060D]">
+    <div className="bg-near-black">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 pt-12 sm:pt-16 space-y-5">
         <Breadcrumbs items={routeMeta.breadcrumbs} onNavigate={onNavigate} />
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06] text-white max-w-3xl">
-          {routeMeta.h1}
-        </h1>
-        <p className="text-base sm:text-lg text-[#A7B4D1] max-w-2xl">
-          {BRAND.owner} is an independent website developer based in {BRAND.baseCountry}, working
-          with businesses worldwide on Shopify, WordPress, Squarespace, e-commerce, and custom web
-          projects.
-        </p>
+        <KineticHeadline
+          as="h1"
+          immediate={true}
+          className="font-display text-[2.75rem] sm:text-[3.75rem] lg:text-[4.35rem] tracking-[0.02em] leading-[0.98] text-warm-ivory max-w-3xl"
+          segments={[{ text: routeMeta.h1 }]}
+        />
+        <RevealBlock immediate={true} delay={0.14} yOffset={10}>
+          <p className="text-base leading-[1.7] font-normal text-secondary-light max-w-2xl">
+            {BRAND.owner} is an independent website developer based in {BRAND.baseCountry}, working
+            with businesses worldwide on Shopify, WordPress, Squarespace, e-commerce, and custom web
+            projects.
+          </p>
+        </RevealBlock>
       </div>
 
       <ContactSection

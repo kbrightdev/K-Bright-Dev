@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { BRAND } from '../data/portfolioData';
+import { KineticHeadline, RevealBlock } from '../components/motion/MotionPrimitives';
 
 interface NotFoundPageProps {
   onNavigate: (path: string) => void;
@@ -16,22 +17,23 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   return (
     <section
       aria-labelledby="not-found-heading"
-      className="bg-[#03060D] py-24 sm:py-32 border-b border-[#111B36]"
+      className="bg-near-black py-24 sm:py-32 border-b border-subtle-border"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="max-w-2xl rounded-2xl border border-[#192950] bg-gradient-to-b from-[#081229] to-[#060D1E] p-8 sm:p-12 space-y-6">
-          <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[#60A5FA] tabular-nums">
+        <RevealBlock immediate={true} className="max-w-2xl rounded-xl border border-muted-rose/30 glass-card p-8 sm:p-12 space-y-6">
+          <p className="text-xs font-semibold tracking-[0.14em] uppercase text-dusty-blush tabular-nums">
             Error 404 · {BRAND.titleName}
           </p>
 
-          <h1
+          <KineticHeadline
+            as="h1"
             id="not-found-heading"
-            className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white"
-          >
-            Page Not Found
-          </h1>
+            immediate={true}
+            className="font-display text-5xl sm:text-6xl tracking-[0.02em] text-warm-ivory leading-none"
+            segments={[{ text: 'Page Not Found' }]}
+          />
 
-          <p className="text-base leading-relaxed text-[#A7B4D1]">
+          <p className="text-base leading-relaxed font-normal text-secondary-light">
             The page you requested does not exist or may have moved. Use the links below to explore
             K Bright Dev services, portfolio projects, or get in touch with Pelumi.
           </p>
@@ -40,7 +42,8 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
+              data-cursor-text="Home"
+              className="btn-sheen inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine rounded-lg transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Return to Homepage</span>
@@ -49,7 +52,8 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
             <a
               href="/projects/"
               onClick={(e) => handleLink(e, '/projects/')}
-              className="px-5 py-3 text-sm font-semibold text-[#E2EAFF] bg-[#0B1736] hover:bg-[#132452] border border-[#1E3160] rounded-lg transition-colors"
+              data-cursor-text="Projects"
+              className="px-5 py-3 text-sm font-semibold text-warm-ivory bg-elevated-surface hover:bg-burgundy border border-subtle-border rounded-lg transition-colors"
             >
               View Projects
             </a>
@@ -57,12 +61,13 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
             <a
               href="/contact/"
               onClick={(e) => handleLink(e, '/contact/')}
-              className="px-5 py-3 text-sm font-semibold text-[#93C5FD] hover:text-white transition-colors"
+              data-cursor-text="Contact"
+              className="px-5 py-3 text-sm font-semibold text-dusty-blush hover:text-warm-ivory transition-colors"
             >
               Contact Pelumi →
             </a>
           </div>
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

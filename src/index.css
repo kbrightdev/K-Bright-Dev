@@ -1,25 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Bebas Neue", "Montserrat", sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
 
-  --color-obsidian: #03060d;
-  --color-navy-950: #060d1e;
-  --color-navy-900: #0a142d;
-  --color-navy-850: #0e1a38;
-  --color-navy-800: #132248;
-  --color-electric-500: #3b82f6;
-  --color-electric-600: #2563eb;
-  --color-electric-700: #1d4ed8;
+  /* Primary Brand Colours */
+  --color-deep-burgundy: #3e0009;
+  --color-dark-wine: #590110;
+  --color-burgundy: #660113;
+  --color-wine-red: #740117;
+
+  /* Secondary Brand Colours */
+  --color-muted-rose: #7a4147;
+  --color-dusty-blush: #dabbb7;
+  --color-soft-rose: #efddd9;
+  --color-warm-ivory: #f9f2ed;
+
+  /* Neutral & Dark Surface System */
+  --color-near-black: #080808;
+  --color-dark-surface: #111111;
+  --color-elevated-surface: #171717;
+  --color-subtle-border: #292929;
+  --color-secondary-light: #bdb5b2;
+  --color-muted-text: #898181;
+}
+
+:root {
+  --kbd-deep-burgundy: #3e0009;
+  --kbd-dark-wine: #590110;
+  --kbd-burgundy: #660113;
+  --kbd-wine-red: #740117;
+
+  --kbd-muted-rose: #7a4147;
+  --kbd-dusty-blush: #dabbb7;
+  --kbd-soft-rose: #efddd9;
+  --kbd-warm-ivory: #f9f2ed;
+
+  --kbd-bg: #080808;
+  --kbd-surface: #111111;
+  --kbd-surface-elevated: #171717;
+  --kbd-border: #292929;
+  --kbd-text-primary: #f9f2ed;
+  --kbd-text-secondary: #bdb5b2;
+  --kbd-text-muted: #898181;
 }
 
 @layer base {
   html {
-    background-color: #03060d;
-    color: #f4f7ff;
+    background-color: var(--kbd-bg);
+    color: var(--kbd-text-primary);
     font-family: var(--font-sans);
+    font-size: 16px;
     scroll-padding-top: 5.5rem;
   }
 
@@ -27,16 +59,18 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
     text-wrap: balance;
   }
 
   body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
     letter-spacing: 0.005em;
   }
 
   :focus-visible {
-    outline: 2px solid #3b82f6;
+    outline: 2px solid var(--kbd-dusty-blush);
     outline-offset: 3px;
   }
 }
@@ -47,13 +81,139 @@
 
 .hero-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.09) 1px, transparent 1px);
+    linear-gradient(to right, rgba(122, 65, 71, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 65, 71, 0.14) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/* Selective Glassmorphism Surfaces */
+.glass-nav {
+  background-color: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 -1px 0 rgba(218, 187, 183, 0.08),
+    0 14px 36px -20px rgba(0, 0, 0, 0.9);
+}
+
+.glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(28, 22, 23, 0.78) 0%,
+    rgba(17, 17, 17, 0.88) 100%
+  );
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 rgba(249, 242, 237, 0.08),
+    0 24px 56px -28px rgba(0, 0, 0, 0.92);
+}
+
+.glass-burgundy {
+  background: linear-gradient(
+    155deg,
+    rgba(102, 1, 19, 0.82) 0%,
+    rgba(62, 0, 9, 0.92) 55%,
+    rgba(24, 5, 8, 0.95) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 221, 217, 0.16),
+    0 28px 64px -26px rgba(116, 1, 23, 0.48);
+}
+
+/* Subtle Specular Light Sweep for Primary CTAs */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(249, 242, 237, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  transform: translateX(240%) skewX(-18deg);
+}
+
+/* Restrained Atmospheric Burgundy Lighting */
+@keyframes aura-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-24px, 16px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aura-drift-slow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0) scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+.animate-aura-drift {
+  animation: aura-drift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aura-drift-slow {
+  animation: aura-drift-slow 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
+  }
+
+  .animate-aura-drift,
+  .animate-aura-drift-slow {
+    animation: none !important;
+  }
+
+  .btn-sheen::after {
+    display: none;
   }
 }

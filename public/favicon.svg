@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#060D1E" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#2563EB" stroke-opacity="0.6" stroke-width="3" />
-  <path d="M18 18V46M18 32L32 18M24 27L35 46" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M40 20H46.5C49.5376 20 52 22.4624 52 25.5C52 28.5376 49.5376 31 46.5 31H40V20Z" stroke="#3B82F6" stroke-width="4" stroke-linejoin="round" />
-  <path d="M40 31H47.5C50.5376 31 53 33.4624 53 36.5C53 39.5376 50.5376 42 47.5 42H40V31Z" stroke="#3B82F6" stroke-width="4" stroke-linejoin="round" />
+  <rect width="64" height="64" rx="12" fill="#080808" />
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#740117" stroke-width="2.5" />
+  <path d="M18 18V46M18 32L32 18M24 27L35 46" stroke="#F9F2ED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M40 20H46.5C49.5376 20 52 22.4624 52 25.5C52 28.5376 49.5376 31 46.5 31H40V20Z" stroke="#DABBB7" stroke-width="4" stroke-linejoin="round" />
+  <path d="M40 31H47.5C50.5376 31 53 33.4624 53 36.5C53 39.5376 50.5376 42 47.5 42H40V31Z" stroke="#DABBB7" stroke-width="4" stroke-linejoin="round" />
 </svg>

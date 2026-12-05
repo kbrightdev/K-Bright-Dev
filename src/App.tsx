@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { StatsStrip } from './components/StatsStrip';
@@ -13,6 +14,11 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SeoHead } from './components/SeoHead';
+import {
+  EASE_CINEMATIC,
+  ScrollProgressBar,
+} from './components/motion/MotionPrimitives';
+import { CustomCursor } from './components/motion/CustomCursor';
 import { AboutPage } from './pages/AboutPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ProjectsArchivePage } from './pages/ProjectsArchivePage';
@@ -176,25 +182,41 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#03060D] text-[#F4F7FF]">
-      <SeoHead meta={meta} faqs={pageFaqs} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-x-clip bg-near-black text-warm-ivory">
+        <SeoHead meta={meta} faqs={pageFaqs} />
+        <ScrollProgressBar />
+        <CustomCursor />
 
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#2563EB] focus:text-white focus:rounded-lg"
-      >
-        Skip to main content
-      </a>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-wine-red focus:text-warm-ivory focus:rounded-lg"
+        >
+          Skip to main content
+        </a>
 
-      <Navbar
-        currentPath={currentPath}
-        onNavigate={navigateTo}
-        onSelectProjectInquiry={scrollToContact}
-      />
+        <Navbar
+          currentPath={currentPath}
+          onNavigate={navigateTo}
+          onSelectProjectInquiry={scrollToContact}
+        />
 
-      <main id="main-content">{renderMainContent()}</main>
+        <main id="main-content">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={currentPath}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: EASE_CINEMATIC }}
+            >
+              {renderMainContent()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      <Footer onNavigate={navigateTo} />
-    </div>
+        <Footer onNavigate={navigateTo} />
+      </div>
+    </MotionConfig>
   );
 }

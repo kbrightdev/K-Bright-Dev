@@ -1,10 +1,14 @@
 import { Quote } from 'lucide-react';
 import { TESTIMONIALS } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
+import { RevealBlock, TiltSpotlightCard } from './motion/MotionPrimitives';
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="py-24 sm:py-28 bg-[#03060D] border-b border-[#111B36]">
+    <section
+      id="testimonials"
+      className="py-24 sm:py-28 bg-near-black border-b border-subtle-border"
+    >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
           index="07"
@@ -14,31 +18,36 @@ export function TestimonialsSection() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
-          {TESTIMONIALS.map((item) => (
-            <figure
-              key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#172548] bg-gradient-to-b from-[#081229] to-[#060D1E] p-7 sm:p-8"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#152242]">
-                  <div className="w-9 h-9 rounded-lg border border-[#1E3160] bg-[#0B1736] flex items-center justify-center text-[#3B82F6]">
-                    <Quote className="w-4 h-4" aria-hidden="true" />
+          {TESTIMONIALS.map((item, idx) => (
+            <RevealBlock key={item.id} delay={idx * 0.08} className="h-full">
+              <TiltSpotlightCard
+                spotlightColor="rgba(116, 1, 23, 0.18)"
+                tiltMax={2.2}
+                className="rounded-xl border border-subtle-border hover:border-muted-rose/60 glass-card p-7 sm:p-8 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 pb-5 border-b border-subtle-border">
+                    <div className="w-9 h-9 rounded-lg border border-muted-rose/50 bg-deep-burgundy flex items-center justify-center text-soft-rose">
+                      <Quote className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-medium text-dusty-blush">
+                      {item.projectType}
+                    </span>
                   </div>
-                  <span className="text-xs font-medium text-[#8CA0C9]">
-                    {item.projectType}
-                  </span>
+
+                  <blockquote className="mt-6 text-base leading-[1.7] font-normal text-warm-ivory">
+                    “{item.quotePlaceholder}”
+                  </blockquote>
                 </div>
 
-                <blockquote className="mt-6 text-sm sm:text-base leading-[1.7] text-[#DCE5FA]">
-                  “{item.quotePlaceholder}”
-                </blockquote>
-              </div>
-
-              <figcaption className="mt-8 pt-5 border-t border-[#152242]">
-                <p className="text-sm font-bold text-white">{item.clientNamePlaceholder}</p>
-                <p className="mt-1 text-xs text-[#8CA0C9]">{item.roleCompanyPlaceholder}</p>
-              </figcaption>
-            </figure>
+                <figcaption className="mt-8 pt-5 border-t border-subtle-border">
+                  <p className="text-sm font-semibold text-warm-ivory">
+                    {item.clientNamePlaceholder}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-text">{item.roleCompanyPlaceholder}</p>
+                </figcaption>
+              </TiltSpotlightCard>
+            </RevealBlock>
           ))}
         </div>
       </div>

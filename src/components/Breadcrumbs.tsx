@@ -15,24 +15,25 @@ export function Breadcrumbs({ items, onNavigate }: BreadcrumbsProps) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-[#8CA0C9]">
+    <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-muted-text">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((crumb, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <li key={crumb.path} className="inline-flex items-center gap-1.5">
               {idx > 0 ? (
-                <ChevronRight className="w-3.5 h-3.5 text-[#42557D]" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 text-muted-rose" aria-hidden="true" />
               ) : null}
               {isLast ? (
-                <span aria-current="page" className="text-[#E2EAFF] font-medium">
+                <span aria-current="page" className="text-warm-ivory font-medium">
                   {crumb.name}
                 </span>
               ) : (
                 <a
                   href={crumb.path}
                   onClick={(e) => handleLinkClick(e, crumb.path)}
-                  className="hover:text-white transition-colors"
+                  data-cursor-text={crumb.path === '/' ? 'Home' : 'Back'}
+                  className="text-secondary-light hover:text-dusty-blush transition-colors"
                 >
                   {crumb.name}
                 </a>

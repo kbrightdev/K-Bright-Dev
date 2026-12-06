@@ -31,9 +31,9 @@ export function ContactPage({
         />
         <RevealBlock immediate={true} delay={0.14} yOffset={10}>
           <p className="text-base leading-[1.7] font-normal text-secondary-light max-w-2xl">
-            {BRAND.owner} is an independent website developer based in {BRAND.baseCountry}, working
-            with businesses worldwide on Shopify, WordPress, Squarespace, e-commerce, and custom web
-            projects.
+            {BRAND.owner} is the founder of {BRAND.titleName} in {BRAND.location}, building
+            high-converting Shopify OS 2.0 storefronts, CRO redesigns, and custom Liquid experiences
+            for clients worldwide remotely.
           </p>
         </RevealBlock>
       </div>

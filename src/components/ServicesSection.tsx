@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowUpRight, Check, Code2, Gauge, Layout, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Check, Code2, Gauge, ShoppingBag, Sparkles } from 'lucide-react';
 import { SERVICES } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 import { RevealBlock, TiltSpotlightCard } from './motion/MotionPrimitives';
@@ -9,7 +9,7 @@ interface ServicesSectionProps {
   onNavigate?: (path: string) => void;
 }
 
-const SERVICE_ICONS = [ShoppingBag, Layout, Code2, Gauge];
+const SERVICE_ICONS = [ShoppingBag, Sparkles, Code2, Gauge];
 
 export function ServicesSection({ onInquireService, onNavigate }: ServicesSectionProps) {
   const handleServiceLink = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -34,9 +34,9 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
           index="02"
-          eyebrow="Services"
-          title="Shopify, WordPress, Squarespace & custom web development."
-          description="Every website is built around your business goals, platform requirements, and search visibility—handled directly by Pelumi for clients in Nigeria and worldwide."
+          eyebrow="More About Me · Services"
+          title="Shopify Storefronts Built For Revenue Growth."
+          description="Every storefront is engineered around brand trust, fast load speeds, and effortless shopper conversion—handled directly by Pelumi Babalola at K Bright for clients worldwide."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
@@ -60,12 +60,11 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
                           {service.number}
                         </span>
                       </div>
-                      <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-text">
-                        Specialized Build
+                      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-soft-rose tabular-nums">
+                        {service.timeline}
                       </span>
                     </div>
 
-                    {/* Montserrat Medium 500 — 24px (1.5rem) */}
                     <h3 className="mt-6 text-2xl font-medium tracking-tight text-warm-ivory">
                       <a
                         href={service.slugPath}
@@ -77,7 +76,6 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
                       </a>
                     </h3>
 
-                    {/* Montserrat Regular 400 — 16px */}
                     <p className="mt-3 text-base leading-[1.68] font-normal text-secondary-light">
                       {service.summary}
                     </p>
@@ -112,7 +110,7 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
                       data-cursor-text="Contact"
                       className="text-sm font-medium text-secondary-light hover:text-warm-ivory transition-colors cursor-pointer"
                     >
-                      Discuss this service
+                      Book this service
                     </button>
                   </div>
                 </TiltSpotlightCard>

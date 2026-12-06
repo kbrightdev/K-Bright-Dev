@@ -28,15 +28,9 @@ const INTERACTIVE_SELECTOR = [
 ].join(', ');
 
 const SOCIAL_HOSTS = [
-  'github.com',
   'linkedin.com',
-  'x.com',
-  'twitter.com',
-  'instagram.com',
-  'dribbble.com',
   'behance.net',
-  'youtube.com',
-  'facebook.com',
+  'wa.me',
 ];
 
 function inferLabelFromElement(el: HTMLElement): { mode: CursorMode; label: string } {

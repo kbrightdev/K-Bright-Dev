@@ -43,9 +43,9 @@ export function ProjectsArchivePage({ onNavigate }: ProjectsArchivePageProps) {
           />
           <RevealBlock immediate={true} delay={0.14} yOffset={12}>
             <p className="text-base leading-[1.7] font-normal text-secondary-light">
-              Explore project showcases developed by Pelumi, an independent website developer based in
-              Nigeria serving businesses worldwide. Click any showcase to view its dedicated case
-              study URL and technical deliverables.
+              Explore Shopify OS 2.0 storefronts, custom Liquid portals, and CRO redesign case
+              studies engineered by {BRAND.owner} at {BRAND.titleName} in {BRAND.location} for brands
+              worldwide.
             </p>
           </RevealBlock>
         </div>

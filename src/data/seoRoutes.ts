@@ -17,6 +17,7 @@ export interface ServicePageDetail {
   metaDescription: string;
   h1: string;
   eyebrow: string;
+  timeline: string;
   intro: string;
   audience: string;
   capabilities: { heading: string; detail: string }[];
@@ -46,213 +47,217 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
   {
     slug: 'shopify-development',
     path: '/services/shopify-development/',
-    title: 'Freelance Shopify Developer | K Bright Dev — Pelumi',
+    title: 'Full Shopify Store Design | K Bright — Pelumi Babalola',
     metaDescription:
-      'Hire Pelumi at K Bright Dev, a freelance Shopify developer in Nigeria building fast, conversion-focused Shopify stores and custom storefronts for businesses worldwide.',
-    h1: 'Shopify Website Development for Growing Businesses Worldwide',
-    eyebrow: 'Shopify Development',
+      'Complete OS 2.0 Shopify store launches engineered from the ground up with cohesive branding, clean collection merchandising, mobile UX, and zero-bloat Liquid code.',
+    h1: 'Full Shopify Store Design Built for Revenue Growth',
+    eyebrow: 'Full Shopify Store Design',
+    timeline: '2 – 3 Weeks',
     intro:
-      'As a freelance Shopify developer based in Nigeria, I build clean, dependable online stores for product brands and retail businesses serving local and international markets.',
+      'Complete OS 2.0 Shopify store launches built from the ground up—engineered with cohesive brand styling, conversion-ready product pages, and clean Liquid architecture.',
     audience:
-      'Ideal for direct-to-consumer brands, specialty retailers, and businesses launching or upgrading a Shopify storefront.',
+      'Ideal for direct-to-consumer brands, specialty retailers, and founders launching a flagship Shopify storefront.',
     capabilities: [
       {
-        heading: 'Store Setup & Theme Customization',
+        heading: 'Shopify OS 2.0 Architecture & Custom Sections',
         detail:
-          'Structured store architecture, clean collection navigation, custom Liquid section adjustments, and consistent brand styling across mobile and desktop.',
+          'Modular Shopify Online Store 2.0 templates with clean section schemas, dynamic metafields, and editorial merchandising flexibility.',
       },
       {
-        heading: 'Product & Checkout Usability',
+        heading: 'Mobile-First Product & Cart UX',
         detail:
-          'Clear product pages, variant selectors, shipping and tax configuration support, and streamlined cart flows designed to reduce shopper friction.',
+          'High-clarity variant selectors, sticky mobile add-to-cart controls, free-shipping progress drawers, and frictionless checkout flows.',
       },
       {
-        heading: 'Storefront Speed & SEO Foundations',
+        heading: 'Launch Setup & SEO Foundations',
         detail:
-          'Lean app integration, descriptive image alt text, semantic headings, and clean URL structure to support organic product discovery.',
+          'Payment gateways, shipping zones, structured JSON-LD product data, clean URLs, and 90+ PageSpeed optimization.',
       },
     ],
     deliverables: [
-      'Complete Shopify storefront build or theme refinement',
-      'Mobile-first product, collection, and cart templates',
-      'Payment gateway, shipping zone, and core app setup',
-      'On-page SEO metadata and store handover walkthrough',
+      'Complete Shopify OS 2.0 storefront design and build',
+      'Mobile-first product, collection, and slide-out cart drawer UX',
+      'Payment, shipping, metafield, and essential app setup',
+      'On-page Shopify SEO metadata and handover walkthrough',
     ],
     faqs: [
       {
-        question: 'Do you work with international Shopify businesses outside Nigeria?',
+        question: 'Do you work with international Shopify brands outside Nigeria?',
         answer:
-          'Yes. While based in Nigeria, K Bright Dev works remotely with Shopify merchants and startups across North America, Europe, Africa, and other international regions.',
+          'Yes. Based in Akure, Ondo State, Nigeria, Pelumi Babalola at K Bright partners remotely with Shopify merchants across North America, the UK, Europe, West Africa, and Asia-Pacific.',
       },
       {
-        question: 'Can you customize an existing Shopify theme without rebuilding from scratch?',
+        question: 'Will I be able to edit sections and products myself after launch?',
         answer:
-          'Yes. I can refine existing Online Store 2.0 themes, improve layout speed, add custom sections, and fix mobile responsiveness issues.',
+          'Yes. Every build uses native Shopify OS 2.0 theme blocks and custom Liquid settings so your team can update copy, imagery, and collections effortlessly.',
       },
     ],
     relatedPaths: [
-      { label: 'E-commerce Website Development', path: '/services/ecommerce-development/' },
-      { label: 'WordPress Website Development', path: '/services/wordpress-development/' },
-      { label: 'Selected Projects', path: '/projects/' },
+      { label: 'Shopify Redesign & CRO Upgrade', path: '/services/shopify-cro-redesign/' },
+      { label: 'Custom Liquid & Private Portals', path: '/services/custom-liquid-portals/' },
+      { label: 'Selected Case Studies', path: '/projects/' },
     ],
   },
   {
-    slug: 'wordpress-development',
-    path: '/services/wordpress-development/',
-    title: 'WordPress Website Developer | K Bright Dev — Pelumi',
+    slug: 'shopify-cro-redesign',
+    path: '/services/shopify-cro-redesign/',
+    title: 'Shopify Redesign & CRO Upgrade | K Bright — Pelumi Babalola',
     metaDescription:
-      'Pelumi at K Bright Dev is a WordPress website developer in Nigeria creating fast, maintainable business websites, service portals, and WooCommerce stores worldwide.',
-    h1: 'WordPress Website Development Built for Speed and Easy Editing',
-    eyebrow: 'WordPress Development',
+      'Turn slow, underperforming Shopify themes into modern, conversion-focused storefronts with sharper hierarchy, frictionless cart UX, and higher average order value.',
+    h1: 'Shopify Redesign & Conversion Rate Optimization (CRO)',
+    eyebrow: 'Shopify Redesign & CRO Upgrade',
+    timeline: '1 – 2 Weeks',
     intro:
-      'I build structured, lightweight WordPress websites that give service businesses, consultants, and organizations complete control over their pages without bloated plugins.',
+      'Turn slow, generic, or underperforming Shopify themes into sharp, high-trust storefronts with streamlined buyer journeys and higher average order value.',
     audience:
-      'Built for service companies, consultancies, publications, and organizations needing flexible content management.',
+      'Built for active Shopify stores losing traffic at product pages or slide-out cart drawers due to cluttered layouts or slow scripts.',
     capabilities: [
       {
-        heading: 'Custom Business Websites & Block Layouts',
+        heading: 'CRO Funnel & Product Page Audit',
         detail:
-          'Clean page templates built around the modern WordPress block editor so your team can publish articles, case studies, and landing pages safely.',
+          'Audit above-the-fold clarity, social proof placement, variant ergonomics, and cart friction to plug conversion leaks.',
       },
       {
-        heading: 'WooCommerce & Lead Generation Flows',
+        heading: 'Cart Drawer & AOV Upsells',
         detail:
-          'Validated contact and quote forms, service landing pages, and streamlined WooCommerce catalogs when selling products or bookings.',
+          'Lightweight custom Liquid upsell modules, tiered shipping bars, and bundle recommendations built without slow third-party apps.',
       },
       {
-        heading: 'Performance & Security Hardening',
+        heading: 'Visual & Brand Elevation',
         detail:
-          'Minimal plugin footprint, image optimization, clean permalink structure, and Core Web Vitals tuning for fast page loads.',
+          'Elevated editorial typography, structured image aspect ratios, and consistent brand contrast across desktop and mobile.',
       },
     ],
     deliverables: [
-      'Custom responsive WordPress website implementation',
-      'Clean editorial block patterns for self-service editing',
-      'Technical SEO setup, XML sitemap, and contact forms',
-      'Security baseline and handover documentation',
+      'Full Shopify CRO audit & redesigned key templates',
+      'Slide-out cart upsell & bundle logic in native Liquid',
+      'Mobile thumb-zone checkout flow optimization',
+      'Before/after performance and Core Web Vitals verification',
     ],
     faqs: [
       {
-        question: 'Will I be able to update text and blog posts myself on WordPress?',
+        question: 'Do I lose my existing products or SEO rankings during a Shopify redesign?',
         answer:
-          'Yes. Every WordPress build is structured with clean editable blocks and clear documentation so your team can update copy and media without breaking layouts.',
+          'No. All URLs, product handles, customer data, and order history stay intact while we publish a freshly engineered Shopify OS 2.0 theme.',
       },
       {
-        question: 'Do you fix slow or cluttered existing WordPress sites?',
+        question: 'How do you increase Average Order Value without bloated apps?',
         answer:
-          'Yes. I audit heavy themes and unnecessary plugins, optimize assets, and rebuild key templates for cleaner performance.',
+          'By coding lightweight native Liquid upsells, tiered free-shipping bars, and clean bundle selectors directly inside your theme.',
       },
     ],
     relatedPaths: [
-      { label: 'Squarespace Development', path: '/services/squarespace-development/' },
-      { label: 'Shopify Development', path: '/services/shopify-development/' },
-      { label: 'Contact Pelumi', path: '/contact/' },
+      { label: 'Full Shopify Store Design', path: '/services/shopify-development/' },
+      { label: 'Shopify Speed & On-Page SEO', path: '/services/shopify-speed-seo/' },
+      { label: 'Contact Pelumi Babalola', path: '/contact/' },
     ],
   },
   {
-    slug: 'squarespace-development',
-    path: '/services/squarespace-development/',
-    title: 'Squarespace Developer | K Bright Dev — Pelumi',
+    slug: 'custom-liquid-portals',
+    path: '/services/custom-liquid-portals/',
+    title: 'Custom Liquid & Private Portals | K Bright — Pelumi Babalola',
     metaDescription:
-      'Work with Pelumi at K Bright Dev, an independent Squarespace developer helping founders, creatives, and service businesses launch refined, custom-styled websites worldwide.',
-    h1: 'Squarespace Website Development with Custom Visual Polish',
-    eyebrow: 'Squarespace Development',
+      'Custom Liquid logic, code-gated private Shopify storefronts, dynamic bundles, metafield filtering, and bespoke storefront features engineered by Pelumi Babalola.',
+    h1: 'Custom Liquid Engineering & Private Shopify Portals',
+    eyebrow: 'Custom Liquid & Private Portals',
+    timeline: '2 – 3 Weeks',
     intro:
-      'Squarespace offers reliable hosting and simple content editing, but standard templates often look generic. I tailor Squarespace layouts with custom CSS, sharper typography, and conversion-focused page flow.',
+      'Bespoke Shopify Liquid logic for code-gated team portals, member-only drops, dynamic product bundles, and custom metafield interfaces beyond off-the-shelf themes.',
     audience:
-      'Ideal for independent consultants, studios, hospitality brands, and small businesses wanting low-maintenance management with custom polish.',
+      'Ideal for sports team stores, B2B/wholesale catalogs, VIP member drops, and brands needing custom interactive Shopify functionality.',
     capabilities: [
       {
-        heading: 'Tailored Fluid Engine Layouts & Custom CSS',
+        heading: 'Code-Gated & Private Shopify Storefronts',
         detail:
-          'Refined spacing, custom typography pairings, and bespoke section styling that elevate your Squarespace site beyond off-the-shelf templates.',
+          'Password-protected or invite-code gated team hubs and collection portals with seamless customer verification and custom onboarding.',
       },
       {
-        heading: 'Service Pages, Scheduling & Forms',
+        heading: 'Dynamic Bundles & Custom Metafield Architecture',
         detail:
-          'Clear service positioning, Acuity/booking integration, portfolio showcases, and structured enquiry pathways.',
+          'Multi-step product configurators, automated tier pricing, and filterable metafield specifications rendered smoothly in Liquid.',
       },
       {
-        heading: 'Mobile Layout & SEO Configuration',
+        heading: 'Zero-Bloat Custom Liquid Sections',
         detail:
-          'Dedicated mobile breakpoint adjustments, descriptive alt tags, clean URL slugs, and social sharing metadata.',
+          'Clean, documented Liquid, HTML, CSS, and vanilla JavaScript blocks controllable directly inside the Shopify Theme Editor.',
       },
     ],
     deliverables: [
-      'Custom-styled Squarespace website setup',
-      'Targeted CSS enhancements for distinct brand identity',
-      'Mobile and tablet layout fine-tuning',
-      'Domain connection guidance and SEO checklist',
+      'Custom Liquid sections, snippets, and schema controls',
+      'Code-gated portal or multi-collection access flows',
+      'Metafield & metaobject catalog wiring',
+      'Developer documentation for internal theme maintenance',
     ],
     faqs: [
       {
-        question: 'Why hire a Squarespace developer instead of using a default template?',
+        question: 'Can you build a private portal for teams or wholesale buyers on standard Shopify?',
         answer:
-          'Default templates rarely align with your exact brand hierarchy or conversion flow. I structure every page, add targeted CSS refinements, and optimize mobile layouts so the site looks bespoke while remaining easy to edit.',
+          'Yes. Using custom Liquid access gates, customer tags, and metafield routing, I build private portals without forcing expensive enterprise workarounds.',
       },
       {
-        question: 'Can you migrate an outdated site onto Squarespace?',
+        question: 'Do custom Liquid features survive Shopify theme updates?',
         answer:
-          'Yes. I can organize your existing pages, redirect legacy URLs cleanly, and launch an updated Squarespace site without losing structure.',
+          'All custom features are modularized into clean section and snippet files with clear documentation for safe upkeep.',
       },
     ],
     relatedPaths: [
-      { label: 'WordPress Development', path: '/services/wordpress-development/' },
-      { label: 'About Pelumi', path: '/about/' },
-      { label: 'Selected Projects', path: '/projects/' },
+      { label: 'Full Shopify Store Design', path: '/services/shopify-development/' },
+      { label: 'Shopify Redesign & CRO Upgrade', path: '/services/shopify-cro-redesign/' },
+      { label: 'Selected Case Studies', path: '/projects/' },
     ],
   },
   {
-    slug: 'ecommerce-development',
-    path: '/services/ecommerce-development/',
-    title: 'E-commerce Website Developer | K Bright Dev — Pelumi',
+    slug: 'shopify-speed-seo',
+    path: '/services/shopify-speed-seo/',
+    title: 'Shopify Speed & On-Page SEO | K Bright — Pelumi Babalola',
     metaDescription:
-      'Pelumi at K Bright Dev is an independent e-commerce website developer based in Nigeria building online stores on Shopify, WooCommerce, and custom React storefronts worldwide.',
-    h1: 'E-commerce Website Development Engineered to Convert',
-    eyebrow: 'E-commerce Development',
+      'Eliminate third-party app bloat, hit 90+ Core Web Vitals PageSpeed targets, and optimize Shopify heading hierarchy, schema, and search discoverability.',
+    h1: 'Shopify Speed Optimization & On-Page Technical SEO',
+    eyebrow: 'Shopify Speed & On-Page SEO',
+    timeline: '3 – 5 Days',
     intro:
-      'From Shopify and WooCommerce builds to custom React storefronts, I engineer online stores with fast catalog browsing, transparent product details, and smooth mobile checkouts.',
+      'Eliminate third-party app bloat, tune Liquid rendering and asset loading for 90+ PageSpeed benchmarks, and structure semantic headings, Schema, and metadata for organic growth.',
     audience:
-      'Designed for retail businesses, direct-to-consumer brands, and digital product sellers scaling online revenue.',
+      'Designed for growing Shopify stores experiencing sluggish mobile loads, cumulative layout shift, or weak organic product rankings.',
     capabilities: [
       {
-        heading: 'Platform Selection & Store Architecture',
+        heading: 'App Bloat Removal & Script Auditing',
         detail:
-          'Honest technical guidance on choosing Shopify, WooCommerce, or a custom front-end based on your catalog size, payment needs, and team workflow.',
+          'Identify heavy legacy app leftovers, defer non-critical scripts, and replace bulky widgets with crisp native Liquid code.',
       },
       {
-        heading: 'High-Clarity Product Merchandising',
+        heading: 'Core Web Vitals & Asset Optimization',
         detail:
-          'Structured category filtering, high-resolution product galleries, clear pricing and shipping information, and accessible cart controls.',
+          'Optimize hero LCP image preloading, responsive srcsets, font loading strategies, and CLS-safe section containers.',
       },
       {
-        heading: 'Checkout Reliability & Speed',
+        heading: 'On-Page Shopify SEO & Rich Snippets',
         detail:
-          'Fast image delivery, minimal script bloat, and thorough mobile testing across checkout and order confirmation steps.',
+          'Clean single-H1 hierarchy, structured Product and Organization JSON-LD, collection SEO copy slots, and keyword-rich image alt metadata.',
       },
     ],
     deliverables: [
-      'Complete e-commerce storefront (Shopify, WooCommerce, or custom)',
-      'Product catalog, filtering, and cart flow implementation',
-      'Payment, shipping, and transactional setup',
-      'Performance optimization and launch QA testing',
+      '90+ PageSpeed & Core Web Vitals optimization pass',
+      'Dead app script cleanup and Liquid render optimization',
+      'Semantic H1/H2/H3 structure & Product JSON-LD markup',
+      'Pre/post Lighthouse performance verification report',
     ],
     faqs: [
       {
-        question: 'Which e-commerce platform do you recommend for most businesses?',
+        question: 'What PageSpeed score do you target for Shopify stores?',
         answer:
-          'Shopify is often the cleanest choice for dedicated product brands, while WooCommerce works well when tight WordPress content integration is needed. Custom React storefronts fit specialized product configurators or SaaS-hybrid models.',
+          'Every speed optimization pass targets 90+ Core Web Vitals benchmarks on desktop and crisp, sub-second visual load times on mobile networks.',
       },
       {
-        question: 'Do you support international currencies and payment gateways?',
+        question: 'Does removing old Shopify apps break current store data?',
         answer:
-          'Yes. I configure region-appropriate payment gateways and multi-currency options suited to your target markets.',
+          'Never. Only leftover uninstalled app scripts and redundant theme snippets are cleaned up while keeping active integrations safe.',
       },
     ],
     relatedPaths: [
-      { label: 'Shopify Website Development', path: '/services/shopify-development/' },
-      { label: 'WordPress Website Development', path: '/services/wordpress-development/' },
-      { label: 'Start an E-commerce Project', path: '/contact/' },
+      { label: 'Shopify Redesign & CRO Upgrade', path: '/services/shopify-cro-redesign/' },
+      { label: 'Full Shopify Store Design', path: '/services/shopify-development/' },
+      { label: 'Book a Project', path: '/contact/' },
     ],
   },
 ];
@@ -260,10 +265,10 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
 export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
   '/': {
     path: '/',
-    title: 'K Bright Dev | Freelance Shopify, WordPress & Web Developer',
+    title: 'Pelumi Babalola | Shopify Store Designer & CRO Developer',
     description:
-      'Pelumi at K Bright Dev builds professional Shopify, WordPress and Squarespace websites for businesses worldwide. Explore projects and discuss your next website.',
-    h1: 'Building Professional Websites That Move Businesses Forward.',
+      'K Bright by Pelumi Babalola builds high-converting Shopify OS 2.0 stores, custom Liquid themes, and fast, SEO-ready e-commerce brands worldwide.',
+    h1: 'SHOPIFY STORE DESIGNER & E-COMMERCE DEVELOPER DRIVEN BY HIGH-CONVERTING STOREFRONTS',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -272,10 +277,10 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
   },
   '/about/': {
     path: '/about/',
-    title: 'About Pelumi | Independent Website Developer — K Bright Dev',
+    title: 'About Pelumi Babalola | K Bright — Shopify Store Designer & CRO Developer',
     description:
-      'Meet Pelumi, the independent website developer behind K Bright Dev in Nigeria. Learn about his Shopify, WordPress, Squarespace, and custom React workflow for global clients.',
-    h1: 'About Pelumi & K Bright Dev — Independent Website Development',
+      'Meet Pelumi Babalola, founder of K Bright in Akure, Ondo State, Nigeria. Building high-converting Shopify OS 2.0 stores and custom Liquid themes worldwide.',
+    h1: 'About Pelumi Babalola & K Bright — Shopify Store Designer & CRO Developer',
     ogType: 'profile',
     robots: 'index, follow',
     breadcrumbs: [
@@ -283,7 +288,8 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
       { name: 'About', path: '/about/' },
     ],
     imagePath: SITE_IDENTITY.portraitImagePath,
-    imageAlt: 'Portrait of Pelumi, independent website developer at K Bright Dev in Nigeria',
+    imageAlt:
+      'Pelumi Babalola — Shopify Store Designer and CRO Developer at K Bright in Akure, Ondo State, Nigeria',
   },
   '/services/shopify-development/': {
     path: '/services/shopify-development/',
@@ -294,18 +300,18 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Shopify Development', path: '/services/shopify-development/' },
+      { name: 'Full Shopify Store Design', path: '/services/shopify-development/' },
     ],
     serviceSchema: {
-      name: 'Shopify Website Development',
-      serviceType: 'Freelance Shopify Development',
+      name: 'Full Shopify Store Design',
+      serviceType: 'Shopify OS 2.0 Store Design & Development',
       description: SERVICE_PAGES[0].metaDescription,
     },
-    imagePath: '/images/ecommerce-audio-storefront-shopify-architecture-k-bright-dev.jpg',
-    imageAlt: 'Shopify and e-commerce storefront UI built by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Full Shopify Store Design by Pelumi Babalola at K Bright',
   },
-  '/services/wordpress-development/': {
-    path: '/services/wordpress-development/',
+  '/services/shopify-cro-redesign/': {
+    path: '/services/shopify-cro-redesign/',
     title: SERVICE_PAGES[1].title,
     description: SERVICE_PAGES[1].metaDescription,
     h1: SERVICE_PAGES[1].h1,
@@ -313,18 +319,18 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'WordPress Development', path: '/services/wordpress-development/' },
+      { name: 'Shopify Redesign & CRO Upgrade', path: '/services/shopify-cro-redesign/' },
     ],
     serviceSchema: {
-      name: 'WordPress Website Development',
-      serviceType: 'WordPress Web Development',
+      name: 'Shopify Redesign & CRO Upgrade',
+      serviceType: 'Shopify Conversion Rate Optimization & Theme Redesign',
       description: SERVICE_PAGES[1].metaDescription,
     },
-    imagePath: '/images/architecture-consultancy-website-k-bright-dev.jpg',
-    imageAlt: 'Corporate website interface developed by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Shopify Redesign and CRO Upgrade by Pelumi Babalola at K Bright',
   },
-  '/services/squarespace-development/': {
-    path: '/services/squarespace-development/',
+  '/services/custom-liquid-portals/': {
+    path: '/services/custom-liquid-portals/',
     title: SERVICE_PAGES[2].title,
     description: SERVICE_PAGES[2].metaDescription,
     h1: SERVICE_PAGES[2].h1,
@@ -332,18 +338,18 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Squarespace Development', path: '/services/squarespace-development/' },
+      { name: 'Custom Liquid & Private Portals', path: '/services/custom-liquid-portals/' },
     ],
     serviceSchema: {
-      name: 'Squarespace Website Development',
-      serviceType: 'Squarespace Web Development',
+      name: 'Custom Liquid & Private Portals',
+      serviceType: 'Custom Shopify Liquid Development',
       description: SERVICE_PAGES[2].metaDescription,
     },
-    imagePath: '/images/studio-workspace-booking-web-app-k-bright-dev.jpg',
-    imageAlt: 'Service booking and showcase web layout by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Custom Liquid and Private Shopify Portals built by K Bright',
   },
-  '/services/ecommerce-development/': {
-    path: '/services/ecommerce-development/',
+  '/services/shopify-speed-seo/': {
+    path: '/services/shopify-speed-seo/',
     title: SERVICE_PAGES[3].title,
     description: SERVICE_PAGES[3].metaDescription,
     h1: SERVICE_PAGES[3].h1,
@@ -351,113 +357,142 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'E-commerce Development', path: '/services/ecommerce-development/' },
+      { name: 'Shopify Speed & On-Page SEO', path: '/services/shopify-speed-seo/' },
     ],
     serviceSchema: {
-      name: 'E-commerce Website Development',
-      serviceType: 'E-commerce Web Development',
+      name: 'Shopify Speed & On-Page SEO',
+      serviceType: 'Shopify Speed Optimization & On-Page SEO',
       description: SERVICE_PAGES[3].metaDescription,
     },
-    imagePath: '/images/ecommerce-audio-storefront-shopify-architecture-k-bright-dev.jpg',
-    imageAlt: 'E-commerce website storefront showcase by Pelumi at K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Shopify Speed and On-Page SEO optimization by Pelumi Babalola at K Bright',
   },
   '/projects/': {
     path: '/projects/',
-    title: 'Web Development Portfolio & Projects | K Bright Dev',
+    title: 'Shopify Case Studies & Storefronts | K Bright — Pelumi Babalola',
     description:
-      'Explore selected web applications, e-commerce storefronts, and business websites engineered by Pelumi at K Bright Dev for modern brands.',
-    h1: 'Selected Web Development Projects & Case Showcases',
+      'Explore high-converting Shopify OS 2.0 storefronts, custom Liquid team portals, and DTC e-commerce case studies engineered by Pelumi Babalola at K Bright.',
+    h1: 'Shopify Stores Built To Make An Impact.',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Projects', path: '/projects/' },
+      { name: 'Case Studies', path: '/projects/' },
     ],
     imagePath: SITE_IDENTITY.defaultOgImagePath,
-    imageAlt: 'K Bright Dev portfolio projects overview',
+    imageAlt: 'K Bright Shopify case studies and storefront portfolio',
   },
-  '/projects/treasury-cash-flow-web-platform/': {
-    path: '/projects/treasury-cash-flow-web-platform/',
-    title: 'Treasury & Cash-Flow Web Platform Case Showcase | K Bright Dev',
+  '/projects/tiendadeportivany-custom-teamhub/': {
+    path: '/projects/tiendadeportivany-custom-teamhub/',
+    title: 'TIENDADEPORTIVANY (Custom TeamHub) Shopify Case Study | K Bright',
     description:
-      'Custom React and TypeScript financial dashboard interface showcasing multi-account cash flow visibility and accessible dark-surface UI by K Bright Dev.',
-    h1: 'Treasury & Cash-Flow Web Platform',
+      'Custom Liquid code-gated private Shopify portal with multi-team jersey collections, sizing guides, and lightning-fast checkout flow by Pelumi Babalola.',
+    h1: 'TIENDADEPORTIVANY (Custom TeamHub)',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Projects', path: '/projects/' },
+      { name: 'Case Studies', path: '/projects/' },
       {
-        name: 'Treasury & Cash-Flow Web Platform',
-        path: '/projects/treasury-cash-flow-web-platform/',
+        name: 'TIENDADEPORTIVANY (Custom TeamHub)',
+        path: '/projects/tiendadeportivany-custom-teamhub/',
       },
     ],
-    imagePath: '/images/treasury-cash-flow-web-application-k-bright-dev.jpg',
-    imageAlt: 'Treasury and cash-flow SaaS web platform UI screenshot by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'TIENDADEPORTIVANY custom Liquid TeamHub Shopify storefront by K Bright',
   },
-  '/projects/reference-audio-hardware-storefront/': {
-    path: '/projects/reference-audio-hardware-storefront/',
-    title: 'Reference Audio Hardware Storefront Showcase | K Bright Dev',
+  '/projects/luxury-nails-lashes-storefront/': {
+    path: '/projects/luxury-nails-lashes-storefront/',
+    title: 'Luxury Nails & Lashes Storefront Shopify Case Study | K Bright',
     description:
-      'Editorial e-commerce storefront architecture featuring clean product grids, cart flows, and mobile-first checkout UX engineered by Pelumi at K Bright Dev.',
-    h1: 'Reference Audio Hardware Storefront',
+      'High-trust luxury beauty Shopify OS 2.0 storefront featuring clean shade variant UX, slide-out cart upsells, and seamless mobile checkout by Pelumi Babalola.',
+    h1: 'Luxury Nails & Lashes Storefront',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Projects', path: '/projects/' },
+      { name: 'Case Studies', path: '/projects/' },
       {
-        name: 'Reference Audio Hardware Storefront',
-        path: '/projects/reference-audio-hardware-storefront/',
+        name: 'Luxury Nails & Lashes Storefront',
+        path: '/projects/luxury-nails-lashes-storefront/',
       },
     ],
-    imagePath: '/images/ecommerce-audio-storefront-shopify-architecture-k-bright-dev.jpg',
-    imageAlt: 'Reference audio hardware e-commerce storefront UI screenshot by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Luxury Nails and Lashes Shopify OS 2.0 beauty storefront by K Bright',
   },
-  '/projects/architecture-engineering-firm-website/': {
-    path: '/projects/architecture-engineering-firm-website/',
-    title: 'Architecture & Engineering Firm Website Showcase | K Bright Dev',
+  '/projects/dope-beyond-streetwear/': {
+    path: '/projects/dope-beyond-streetwear/',
+    title: 'Dope Beyond Streetwear Shopify Case Study | K Bright',
     description:
-      'Structured corporate website with split editorial hero framing and a filterable project archive index built by Pelumi at K Bright Dev.',
-    h1: 'Architecture & Engineering Firm Website',
+      'Bold streetwear Shopify theme with drop-ready collection grids, crisp lookbook hierarchy, and quick-add mobile merchandising built by K Bright.',
+    h1: 'Dope Beyond',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Projects', path: '/projects/' },
-      {
-        name: 'Architecture & Engineering Firm Website',
-        path: '/projects/architecture-engineering-firm-website/',
-      },
+      { name: 'Case Studies', path: '/projects/' },
+      { name: 'Dope Beyond', path: '/projects/dope-beyond-streetwear/' },
     ],
-    imagePath: '/images/architecture-consultancy-website-k-bright-dev.jpg',
-    imageAlt: 'Architecture and engineering consultancy website UI screenshot by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Dope Beyond luxury streetwear Shopify storefront designed by Pelumi Babalola',
   },
-  '/projects/studio-workspace-booking-portal/': {
-    path: '/projects/studio-workspace-booking-portal/',
-    title: 'Studio & Workspace Booking Portal Showcase | K Bright Dev',
+  '/projects/adanola-activewear-redesign/': {
+    path: '/projects/adanola-activewear-redesign/',
+    title: 'Adanola Activewear Shopify CRO Redesign Case Study | K Bright',
     description:
-      'Interactive studio scheduling web application with weekly calendar availability, location filters, and booking summaries built by K Bright Dev.',
-    h1: 'Studio & Workspace Booking Portal',
+      'Minimalist activewear Shopify OS 2.0 CRO redesign featuring refined swatch UX, dynamic fit previews, and high-speed collection filtering by Pelumi Babalola.',
+    h1: 'Adanola',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Projects', path: '/projects/' },
+      { name: 'Case Studies', path: '/projects/' },
+      { name: 'Adanola', path: '/projects/adanola-activewear-redesign/' },
+    ],
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Adanola minimalist activewear Shopify CRO redesign by K Bright',
+  },
+  '/projects/true-botanicals-phyto-retinol/': {
+    path: '/projects/true-botanicals-phyto-retinol/',
+    title: 'True Botanicals (Phyto-Retinol) Shopify Case Study | K Bright',
+    description:
+      'Clean-beauty skincare Shopify launch experience highlighting clinical ingredient benefits, before-and-after storytelling, and subscription retention flows.',
+    h1: 'True Botanicals (Phyto-Retinol)',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Case Studies', path: '/projects/' },
       {
-        name: 'Studio & Workspace Booking Portal',
-        path: '/projects/studio-workspace-booking-portal/',
+        name: 'True Botanicals (Phyto-Retinol)',
+        path: '/projects/true-botanicals-phyto-retinol/',
       },
     ],
-    imagePath: '/images/studio-workspace-booking-web-app-k-bright-dev.jpg',
-    imageAlt: 'Studio and workspace booking calendar portal UI screenshot by K Bright Dev',
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'True Botanicals Phyto-Retinol Shopify skincare storefront by K Bright',
+  },
+  '/projects/leafly-matcha-dtc/': {
+    path: '/projects/leafly-matcha-dtc/',
+    title: 'Leafly Matcha DTC Shopify Case Study | K Bright',
+    description:
+      'Direct-to-consumer ceremonial matcha Shopify storefront built around story-led education, recurring subscription upsells, and 90+ PageSpeed performance.',
+    h1: 'Leafly Matcha',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Case Studies', path: '/projects/' },
+      { name: 'Leafly Matcha', path: '/projects/leafly-matcha-dtc/' },
+    ],
+    imagePath: SITE_IDENTITY.defaultOgImagePath,
+    imageAlt: 'Leafly Matcha DTC Shopify storefront by Pelumi Babalola at K Bright',
   },
   '/contact/': {
     path: '/contact/',
-    title: 'Contact Pelumi | Hire K Bright Dev for Your Website',
+    title: 'Book a Shopify Project | K Bright — Pelumi Babalola',
     description:
-      'Discuss your Shopify, WordPress, Squarespace, e-commerce, or custom web development project directly with Pelumi at K Bright Dev.',
-    h1: 'Start a Website Project with Pelumi at K Bright Dev',
+      'Discuss your Shopify OS 2.0 store launch, CRO redesign, custom Liquid build, or speed optimization directly with Pelumi Babalola at K Bright.',
+    h1: 'Book a Shopify Project with Pelumi Babalola at K Bright',
     ogType: 'website',
     robots: 'index, follow',
     breadcrumbs: [
@@ -465,15 +500,15 @@ export const SEO_ROUTES: Record<string, SeoRouteMeta> = {
       { name: 'Contact', path: '/contact/' },
     ],
     imagePath: SITE_IDENTITY.defaultOgImagePath,
-    imageAlt: 'Contact Pelumi at K Bright Dev',
+    imageAlt: 'Book a Shopify project with Pelumi Babalola at K Bright',
   },
 };
 
 export const NOT_FOUND_ROUTE_META: SeoRouteMeta = {
   path: '/404',
-  title: 'Page Not Found (404) | K Bright Dev',
+  title: 'Page Not Found (404) | K Bright',
   description:
-    'The page you requested could not be found on K Bright Dev. Explore web development services, portfolio projects, or contact Pelumi.',
+    'The page you requested could not be found on K Bright. Explore Shopify services, case studies, or contact Pelumi Babalola.',
   h1: 'Page Not Found',
   ogType: 'website',
   robots: 'noindex, follow',
@@ -500,9 +535,8 @@ export function getAllIndexableRoutes(): SeoRouteMeta[] {
 }
 
 /**
- * Generates Schema.org JSON-LD graph strictly representing Pelumi as an independent
- * website developer based in Nigeria serving clients worldwide (no LocalBusiness,
- * no fabricated addresses, reviews, or unverified sameAs links).
+ * Generates Schema.org JSON-LD graph featuring ProfessionalService ("K Bright"),
+ * Founder Person ("Pelumi Babalola"), WebSite, Service entries, BreadcrumbList, and FAQPage.
  */
 export function buildJsonLdGraph(
   meta: SeoRouteMeta,
@@ -511,29 +545,56 @@ export function buildJsonLdGraph(
   const siteBase = getConfiguredSiteUrl();
   const pageUrl = resolveCanonicalUrl(meta.path);
 
-  const personId = siteBase ? `${siteBase}/#pelumi` : '#pelumi';
+  const personId = siteBase ? `${siteBase}/#pelumi-babalola` : '#pelumi-babalola';
+  const serviceBrandId = siteBase ? `${siteBase}/#k-bright` : '#k-bright';
   const websiteId = siteBase ? `${siteBase}/#website` : '#website';
 
   const personNode: Record<string, unknown> = {
     '@type': 'Person',
     '@id': personId,
     name: SITE_IDENTITY.developerName,
-    alternateName: SITE_IDENTITY.brandName,
     jobTitle: SITE_IDENTITY.jobTitle,
-    description: SITE_IDENTITY.summary,
+    email: SITE_IDENTITY.email,
+    telephone: SITE_IDENTITY.telephone,
     homeLocation: {
-      '@type': 'Country',
-      name: SITE_IDENTITY.baseCountry,
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_IDENTITY.city,
+        addressRegion: SITE_IDENTITY.state,
+        addressCountry: SITE_IDENTITY.baseCountry,
+      },
     },
     knowsAbout: SITE_IDENTITY.skills,
+    sameAs: VERIFIED_SOCIAL_PROFILES,
   };
 
   if (siteBase) {
     personNode.url = siteBase;
     personNode.image = `${siteBase}${SITE_IDENTITY.portraitImagePath}`;
   }
-  if (VERIFIED_SOCIAL_PROFILES.length > 0) {
-    personNode.sameAs = VERIFIED_SOCIAL_PROFILES;
+
+  const professionalServiceNode: Record<string, unknown> = {
+    '@type': 'ProfessionalService',
+    '@id': serviceBrandId,
+    name: SITE_IDENTITY.brandName,
+    description: SITE_IDENTITY.summary,
+    founder: { '@id': personId },
+    email: SITE_IDENTITY.email,
+    telephone: SITE_IDENTITY.telephone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE_IDENTITY.city,
+      addressRegion: SITE_IDENTITY.state,
+      addressCountry: SITE_IDENTITY.baseCountry,
+    },
+    areaServed: SITE_IDENTITY.areaServed,
+    sameAs: VERIFIED_SOCIAL_PROFILES,
+  };
+
+  if (siteBase) {
+    professionalServiceNode.url = `${siteBase}/`;
+    professionalServiceNode.image = `${siteBase}${SITE_IDENTITY.portraitImagePath}`;
   }
 
   const websiteNode: Record<string, unknown> = {
@@ -542,14 +603,14 @@ export function buildJsonLdGraph(
     name: SITE_IDENTITY.brandName,
     description: SITE_IDENTITY.summary,
     inLanguage: SITE_IDENTITY.language,
-    publisher: { '@id': personId },
+    publisher: { '@id': serviceBrandId },
   };
 
   if (siteBase) {
     websiteNode.url = `${siteBase}/`;
   }
 
-  const graph: Record<string, unknown>[] = [personNode, websiteNode];
+  const graph: Record<string, unknown>[] = [professionalServiceNode, personNode, websiteNode];
 
   if (meta.path === '/' || meta.path === '/about/') {
     const profilePage: Record<string, unknown> = {
@@ -567,41 +628,14 @@ export function buildJsonLdGraph(
   }
 
   if (meta.path === '/') {
-    const coreServices = [
-      {
-        name: 'Shopify Website Development',
-        serviceType: 'Freelance Shopify Development',
-        description:
-          'Custom Shopify online stores, theme customization, and conversion-focused product layouts for businesses worldwide.',
-      },
-      {
-        name: 'WordPress Website Development',
-        serviceType: 'WordPress Web Development',
-        description:
-          'Lightweight, custom-structured WordPress business websites and WooCommerce storefronts.',
-      },
-      {
-        name: 'Squarespace Website Development',
-        serviceType: 'Squarespace Web Development',
-        description:
-          'Custom-styled Squarespace websites with tailored layouts, CSS refinements, and mobile optimization.',
-      },
-      {
-        name: 'E-commerce & Custom Web Development',
-        serviceType: 'E-commerce and Custom Website Development',
-        description:
-          'Custom React and TypeScript web applications, landing pages, and online storefronts optimized for speed.',
-      },
-    ];
-
-    for (const svc of coreServices) {
+    for (const svc of SERVICE_PAGES) {
       graph.push({
         '@type': 'Service',
-        name: svc.name,
-        serviceType: svc.serviceType,
-        description: svc.description,
+        name: svc.eyebrow,
+        serviceType: 'Shopify Store Design & CRO Development',
+        description: svc.metaDescription,
         areaServed: SITE_IDENTITY.areaServed,
-        provider: { '@id': personId },
+        provider: { '@id': serviceBrandId },
       });
     }
   } else if (meta.serviceSchema) {
@@ -611,7 +645,7 @@ export function buildJsonLdGraph(
       serviceType: meta.serviceSchema.serviceType,
       description: meta.serviceSchema.description,
       areaServed: SITE_IDENTITY.areaServed,
-      provider: { '@id': personId },
+      provider: { '@id': serviceBrandId },
     };
     if (pageUrl) {
       serviceNode.url = pageUrl;

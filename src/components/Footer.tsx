@@ -1,8 +1,7 @@
 import type { MouseEvent } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { BRAND } from '../data/portfolioData';
+import { BRAND, OFFICIAL_PROFILES } from '../data/portfolioData';
 import { SERVICE_PAGES } from '../data/seoRoutes';
-import { VERIFIED_SOCIAL_PROFILES } from '../config/siteConfig';
 import { RevealBlock } from './motion/MotionPrimitives';
 
 interface FooterProps {
@@ -73,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     data-cursor-text="Projects"
                     className="text-secondary-light hover:text-soft-rose transition-colors"
                   >
-                    Projects
+                    Case Studies
                   </a>
                 </li>
                 <li>
@@ -83,7 +82,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     data-cursor-text="Contact"
                     className="text-secondary-light hover:text-soft-rose transition-colors"
                   >
-                    Contact
+                    Book a Project
                   </a>
                 </li>
               </ul>
@@ -91,7 +90,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             <div className="lg:col-span-3 space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-text">
-                Specializations
+                Shopify Services
               </h3>
               <ul className="space-y-2.5 text-sm">
                 {SERVICE_PAGES.map((svc) => (
@@ -111,38 +110,22 @@ export function Footer({ onNavigate }: FooterProps) {
 
             <div className="lg:col-span-3 space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-text">
-                Enquiries
+                Official Profiles
               </h3>
               <ul className="space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href={`mailto:${BRAND.emailPlaceholder}`}
-                    data-cursor-text="Email"
-                    className="text-secondary-light hover:text-soft-rose transition-colors"
-                  >
-                    {BRAND.emailPlaceholder}
-                  </a>
-                </li>
-                <li className="text-xs text-muted-text">{BRAND.locationLine}</li>
-                {VERIFIED_SOCIAL_PROFILES.length > 0 ? (
-                  VERIFIED_SOCIAL_PROFILES.map((url) => (
-                    <li key={url}>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor-text="Visit"
-                        className="text-secondary-light hover:text-soft-rose transition-colors break-all"
-                      >
-                        {url.replace(/^https?:\/\//, '')}
-                      </a>
-                    </li>
-                  ))
-                ) : (
-                  <li className="text-xs text-muted-text">
-                    Add verified public profiles in siteConfig.ts
+                {OFFICIAL_PROFILES.map((profile) => (
+                  <li key={profile.id}>
+                    <a
+                      href={profile.href}
+                      target={profile.external ? '_blank' : undefined}
+                      rel={profile.external ? 'noopener noreferrer' : undefined}
+                      data-cursor-text={profile.platform}
+                      className="text-secondary-light hover:text-soft-rose transition-colors break-all"
+                    >
+                      {profile.platform}: {profile.handle}
+                    </a>
                   </li>
-                )}
+                ))}
               </ul>
             </div>
           </div>
@@ -150,7 +133,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-muted-text">
-            © {new Date().getFullYear()} {BRAND.name}. Independent portfolio of {BRAND.owner}.
+            © 2026 {BRAND.titleName} — {BRAND.owner}. All Rights Reserved.
           </p>
 
           <button

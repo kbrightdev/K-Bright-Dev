@@ -33,7 +33,11 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 interface ContactPayload {
   name?: unknown;
   email?: unknown;
+  whatsappPhone?: unknown;
+  storeBrand?: unknown;
   packageChoice?: unknown;
+  preferredDate?: unknown;
+  preferredTime?: unknown;
   timeline?: unknown;
   message?: unknown;
 }
@@ -43,7 +47,11 @@ interface StoredInquiry {
   receivedAt: string;
   name: string;
   email: string;
+  whatsappPhone: string;
+  storeBrand: string;
   packageChoice: string;
+  preferredDate: string;
+  preferredTime: string;
   timeline: string;
   message: string;
 }
@@ -92,19 +100,19 @@ function buildHeadTags(meta: SeoRouteMeta): string {
     meta.path === '/'
       ? [
           {
-            question: 'Who is behind K Bright Dev and where are you based?',
+            question: 'Who is behind K Bright and where are you based?',
             answer:
-              'K Bright Dev is the personal portfolio and independent practice of Pelumi, an individual website developer based in Nigeria. I work directly with businesses, startups, and growing brands worldwide—not as an agency.',
+              'K Bright is founded by Pelumi Babalola, a Shopify Store Designer & CRO Developer based in Akure, Ondo State, Nigeria, working remotely with e-commerce brands worldwide.',
           },
           {
-            question: 'Which website platforms and technologies do you specialize in?',
+            question: 'What Shopify services do you specialize in?',
             answer:
-              'I specialize in Shopify website development, WordPress website development, Squarespace development, e-commerce storefronts, custom React and TypeScript functionality, and website speed optimization and landing pages.',
+              'I specialize exclusively in Shopify OS 2.0 store design, Shopify CRO redesigns, custom Liquid and private code-gated portals, dropshipping setup, and Shopify speed & on-page SEO optimization.',
           },
           {
-            question: 'Do you work with international clients outside Nigeria?',
+            question: 'Do you work with international Shopify clients outside Nigeria?',
             answer:
-              'Yes. While based in Nigeria, I collaborate remotely with clients worldwide across different time zones using clear async updates, live staging links, and scheduled discovery calls.',
+              'Yes. Working remotely from Akure, Ondo State, Nigeria, I collaborate daily with brands across North America, the UK, Europe, West Africa, and Asia-Pacific.',
           },
         ]
       : matchedService?.faqs;
@@ -170,11 +178,11 @@ function buildCrawlerShellHtml(meta: SeoRouteMeta): string {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about/' },
-    { label: 'Shopify Development', path: '/services/shopify-development/' },
-    { label: 'WordPress Development', path: '/services/wordpress-development/' },
-    { label: 'Squarespace Development', path: '/services/squarespace-development/' },
-    { label: 'E-commerce Development', path: '/services/ecommerce-development/' },
-    { label: 'Projects', path: '/projects/' },
+    { label: 'Full Shopify Store Design', path: '/services/shopify-development/' },
+    { label: 'Shopify Redesign & CRO Upgrade', path: '/services/shopify-cro-redesign/' },
+    { label: 'Custom Liquid & Private Portals', path: '/services/custom-liquid-portals/' },
+    { label: 'Shopify Speed & On-Page SEO', path: '/services/shopify-speed-seo/' },
+    { label: 'Case Studies', path: '/projects/' },
     { label: 'Contact', path: '/contact/' },
   ];
 
@@ -201,14 +209,14 @@ function buildCrawlerShellHtml(meta: SeoRouteMeta): string {
     <main>
       <h1>${escapeHtml(meta.h1)}</h1>
       ${bodySection}
-      <h2>Specializations</h2>
+      <h2>Shopify Specializations</h2>
       <ul>
-        <li><a href="/services/shopify-development/">Shopify Website Development</a></li>
-        <li><a href="/services/wordpress-development/">WordPress Website Development</a></li>
-        <li><a href="/services/squarespace-development/">Squarespace Website Development</a></li>
-        <li><a href="/services/ecommerce-development/">E-commerce Website Development</a></li>
+        <li><a href="/services/shopify-development/">Full Shopify Store Design</a></li>
+        <li><a href="/services/shopify-cro-redesign/">Shopify Redesign &amp; CRO Upgrade</a></li>
+        <li><a href="/services/custom-liquid-portals/">Custom Liquid &amp; Private Portals</a></li>
+        <li><a href="/services/shopify-speed-seo/">Shopify Speed &amp; On-Page SEO</a></li>
       </ul>
-      <p>Based in Nigeria, working with clients worldwide. <a href="/contact/">Contact Pelumi</a>.</p>
+      <p>Akure, Ondo State, Nigeria (Serving clients worldwide remotely). <a href="/contact/">Book a Project with Pelumi Babalola</a>.</p>
     </main>
   `;
 }
@@ -218,7 +226,7 @@ async function createServer() {
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, service: 'k-bright-dev-portfolio' });
+    res.json({ ok: true, service: 'k-bright-shopify-portfolio' });
   });
 
   app.post('/api/contact', async (req: Request, res: Response) => {
@@ -226,25 +234,29 @@ async function createServer() {
 
     const name = sanitizeText(body.name, 120);
     const email = sanitizeText(body.email, 200);
-    const packageChoice = sanitizeText(body.packageChoice, 120);
-    const timeline = sanitizeText(body.timeline, 120) || 'Flexible / Exploring scope';
+    const whatsappPhone = sanitizeText(body.whatsappPhone, 60);
+    const storeBrand = sanitizeText(body.storeBrand, 160);
+    const packageChoice = sanitizeText(body.packageChoice, 140);
+    const preferredDate = sanitizeText(body.preferredDate, 40) || 'Flexible date';
+    const preferredTime = sanitizeText(body.preferredTime, 60) || 'Flexible time';
+    const timeline = sanitizeText(body.timeline, 120) || `${preferredDate} · ${preferredTime}`;
     const message = sanitizeText(body.message, 4000);
 
     const fieldErrors: Record<string, string> = {};
 
     if (!name || name.length < 2) {
-      fieldErrors.name = 'Please enter your name (at least 2 characters).';
+      fieldErrors.name = 'Please enter your full name (at least 2 characters).';
     }
     if (!email) {
-      fieldErrors.email = 'Please provide an email address so Pelumi can reply.';
+      fieldErrors.email = 'Please provide a business email so Pelumi can reply.';
     } else if (!EMAIL_REGEX.test(email)) {
-      fieldErrors.email = 'Please enter a valid email address (e.g. name@company.com).';
+      fieldErrors.email = 'Please enter a valid email address (e.g. name@brand.com).';
     }
     if (!packageChoice) {
-      fieldErrors.packageChoice = 'Please choose a package or inquiry type.';
+      fieldErrors.packageChoice = 'Please choose a Shopify service option.';
     }
-    if (!message || message.length < 20) {
-      fieldErrors.message = 'Please share a short project summary (at least 20 characters).';
+    if (!message || message.length < 15) {
+      fieldErrors.message = 'Please share your project objectives (at least 15 characters).';
     }
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -256,11 +268,15 @@ async function createServer() {
     }
 
     const record: StoredInquiry = {
-      id: `KBD-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      id: `KB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       receivedAt: new Date().toISOString(),
       name,
       email,
+      whatsappPhone,
+      storeBrand,
       packageChoice,
+      preferredDate,
+      preferredTime,
       timeline,
       message,
     };
@@ -275,7 +291,7 @@ async function createServer() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(record),
         }).catch(() => {
-          // Do not fail user inquiry if optional webhook forwarding is unavailable
+          // Do not fail user booking if optional webhook forwarding is unavailable
         });
       }
 
@@ -286,13 +302,18 @@ async function createServer() {
         inquiry: {
           name: record.name,
           email: record.email,
+          whatsappPhone: record.whatsappPhone,
+          storeBrand: record.storeBrand,
           packageChoice: record.packageChoice,
+          preferredDate: record.preferredDate,
+          preferredTime: record.preferredTime,
           timeline: record.timeline,
         },
       });
     } catch {
       res.status(500).json({
-        error: 'Unable to save your inquiry right now. Please try again or email directly.',
+        error:
+          'Unable to save your booking right now. Please try again or email babalolapelumi42@gmail.com.',
       });
     }
   });
@@ -412,7 +433,7 @@ ${urlsXml}
   });
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`K BRIGHT DEV server listening on http://0.0.0.0:${PORT}`);
+    console.log(`K BRIGHT server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

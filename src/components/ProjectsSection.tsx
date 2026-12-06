@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowUpRight, Check, Maximize2 } from 'lucide-react';
 import {
   AnimatePresence,
@@ -6,7 +6,12 @@ import {
   useInView,
   useReducedMotion,
 } from 'motion/react';
-import { SELECTED_PROJECTS, type ProjectItem } from '../data/portfolioData';
+import {
+  CASE_STUDY_FILTERS,
+  SELECTED_PROJECTS,
+  type CaseStudyFilterCategory,
+  type ProjectItem,
+} from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 import { ProjectModal } from './ProjectModal';
 import {
@@ -108,7 +113,7 @@ function ChapterTriggerCard({
 
       <div className="mt-4 pt-3.5 border-t border-muted-rose/25 flex items-center justify-between gap-3">
         <span className="text-xs font-medium text-soft-rose truncate">
-          {project.stack.join(' · ')}
+          {project.metrics.join(' · ')}
         </span>
         <a
           href={project.path}
@@ -129,11 +134,23 @@ function ChapterTriggerCard({
 
 export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectionProps) {
   const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
+  const [activeFilter, setActiveFilter] = useState<CaseStudyFilterCategory>('ALL');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const prefersReduced = useReducedMotion();
 
-  const currentProject = SELECTED_PROJECTS[activeIndex] ?? SELECTED_PROJECTS[0];
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'ALL') return SELECTED_PROJECTS;
+    return SELECTED_PROJECTS.filter((project) => project.filterCategory === activeFilter);
+  }, [activeFilter]);
+
+  const safeActiveIndex = Math.min(activeIndex, Math.max(0, filteredProjects.length - 1));
+  const currentProject = filteredProjects[safeActiveIndex] ?? filteredProjects[0];
+
+  const handleFilterChange = (category: CaseStudyFilterCategory) => {
+    setActiveFilter(category);
+    setActiveIndex(0);
+  };
 
   const handleRouteLink = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -154,13 +171,13 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
         className="pointer-events-none absolute top-40 right-0 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(89,1,16,0.16)_0%,transparent_70%)] blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
+      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-10 sm:space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHeading
             index="03"
-            eyebrow="Selected Projects"
-            title="Interactive showcase of web interfaces and digital platforms."
-            description="Scroll through or select each chapter below to inspect architecture, deliverables, and responsive presentation. Client metrics and live URLs are clearly marked placeholders ready for verified case study data."
+            eyebrow="Selected Case Studies"
+            title="Shopify Stores Built To Make An Impact."
+            description="Inspect six conversion-focused Shopify OS 2.0 storefronts, custom Liquid portals, and DTC brand launches engineered by Pelumi Babalola at K Bright."
           />
 
           <a
@@ -169,9 +186,37 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
             data-cursor-text="Projects"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-dusty-blush hover:text-warm-ivory transition-colors whitespace-nowrap shrink-0 underline-offset-4 hover:underline decoration-wine-red"
           >
-            <span>View All Projects</span>
+            <span>View All Case Studies</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter Shopify case studies by niche"
+          className="flex flex-wrap items-center gap-2.5 pb-2"
+        >
+          {CASE_STUDY_FILTERS.map((category) => {
+            const isSelected = activeFilter === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => handleFilterChange(category)}
+                data-cursor-text="Filter"
+                className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] rounded-lg border transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-wine-red text-warm-ivory border-muted-rose/50 shadow-[0_10px_24px_-12px_rgba(116,1,23,0.75)]'
+                    : 'glass-card text-secondary-light border-subtle-border hover:border-muted-rose/50 hover:text-warm-ivory'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
 
         {/* DESKTOP: Pinned Sticky Showcase Stage + Scroll-Driven Chapters */}
@@ -187,14 +232,14 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                 {/* Interactive Chapter Switcher Header */}
                 <div className="flex items-center justify-between gap-4 pb-4 border-b border-subtle-border">
                   <div className="flex items-center gap-1.5 bg-near-black/75 p-1 rounded-lg border border-subtle-border">
-                    {SELECTED_PROJECTS.map((proj, idx) => (
+                    {filteredProjects.map((proj, idx) => (
                       <button
                         key={proj.id}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         data-cursor-text="Preview"
                         className={`px-3 py-1.5 text-xs font-semibold tabular-nums rounded-md transition-colors cursor-pointer ${
-                          activeIndex === idx
+                          safeActiveIndex === idx
                             ? 'bg-wine-red text-warm-ivory shadow-sm'
                             : 'text-muted-text hover:text-warm-ivory'
                         }`}
@@ -205,7 +250,7 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                   </div>
 
                   <span className="text-xs font-medium text-muted-text truncate">
-                    {currentProject.clientPlaceholder}
+                    {currentProject.category}
                   </span>
 
                   <button
@@ -276,7 +321,7 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                   </div>
                 </button>
 
-                {/* Active Project Deliverables & Actions */}
+                {/* Active Project Metrics, Deliverables & Actions */}
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentProject.id}
@@ -291,12 +336,12 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                         <h3 className="text-2xl font-medium tracking-tight text-warm-ivory">
                           {currentProject.title}
                         </h3>
-                        <p className="mt-1 text-xs text-muted-text">
-                          {currentProject.resultPlaceholder}
+                        <p className="mt-1 text-xs font-medium text-soft-rose">
+                          {currentProject.metrics.join(' · ')}
                         </p>
                       </div>
                       <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums shrink-0">
-                        0{activeIndex + 1} / 0{SELECTED_PROJECTS.length}
+                        0{safeActiveIndex + 1} / 0{filteredProjects.length}
                       </span>
                     </div>
 
@@ -345,13 +390,13 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
           </div>
 
           {/* Right Scroll-Driven Chapter Cards */}
-          <div className="lg:col-span-5 space-y-6 pb-8">
-            {SELECTED_PROJECTS.map((project, index) => (
+          <div className="lg:col-span-5 space-y-5 pb-8">
+            {filteredProjects.map((project, index) => (
               <ChapterTriggerCard
                 key={project.id}
                 project={project}
                 index={index}
-                isActive={activeIndex === index}
+                isActive={safeActiveIndex === index}
                 onActivate={setActiveIndex}
                 onRouteLink={handleRouteLink}
               />
@@ -361,7 +406,7 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
 
         {/* MOBILE & TABLET: Lightweight Responsive Alternating Showcase */}
         <div className="lg:hidden space-y-8">
-          {SELECTED_PROJECTS.map((project, index) => {
+          {filteredProjects.map((project, index) => {
             const hasImageError = failedImages[project.id];
 
             return (
@@ -456,9 +501,8 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
 
                       <div className="mt-4 pt-4 border-t border-subtle-border space-y-1">
                         <p className="text-xs font-medium text-soft-rose">
-                          {project.stack.join(' · ')}
+                          {project.metrics.join(' · ')}
                         </p>
-                        <p className="text-xs text-muted-text">{project.resultPlaceholder}</p>
                       </div>
 
                       <div className="mt-5 flex flex-wrap items-center gap-4">

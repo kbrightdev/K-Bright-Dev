@@ -98,13 +98,16 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
             <div className="mt-7 grid grid-cols-1 md:grid-cols-12 gap-8">
               <div className="md:col-span-7 space-y-4">
                 <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-dusty-blush">
-                  Overview
+                  Case Study Overview
                 </h4>
                 <p className="text-base leading-relaxed font-normal text-secondary-light">
                   {project.summary}
                 </p>
-                <p className="text-sm text-muted-text pt-3 border-t border-subtle-border">
-                  {project.resultPlaceholder}
+                <p className="text-sm leading-relaxed text-secondary-light">
+                  {project.architectureNotes}
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-soft-rose pt-3 border-t border-subtle-border">
+                  {project.metrics.join(' · ')}
                 </p>
               </div>
 
@@ -125,7 +128,7 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
 
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-dusty-blush">
-                    Stack
+                    Shopify Stack
                   </h4>
                   <p className="mt-2 text-sm font-medium text-soft-rose">
                     {project.stack.join(' · ')}
@@ -136,7 +139,7 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
 
             <div className="mt-8 pt-6 border-t border-subtle-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="text-xs text-muted-text">
-                Sample showcase slot — replace with verified client URL when live.
+                Shopify OS 2.0 Storefront by Pelumi Babalola · K Bright
               </span>
               <button
                 type="button"
@@ -150,7 +153,7 @@ export function ProjectModal({ project, onClose, onRequestSimilar }: ProjectModa
                 data-cursor-text="Contact"
                 className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine rounded-lg transition-colors cursor-pointer"
               >
-                <span>Request a Similar Build</span>
+                <span>Build a Similar Storefront</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>

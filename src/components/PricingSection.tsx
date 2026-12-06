@@ -25,10 +25,10 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="05"
-          eyebrow="Pricing Packages"
-          title="Four structured packages built for easy scope planning."
-          description="Package rates and delivery windows below use clearly marked placeholders so they can be updated directly in portfolioData.ts without touching layout code."
+          index="06"
+          eyebrow="Transparent Pricing Plans"
+          title="Simple, Transparent Shopify Investment Plans."
+          description="Fixed project rates with clear milestones. Every plan includes full theme ownership, mobile-first UX, conversion strategy, and post-launch support."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
@@ -41,7 +41,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                   spotlightColor={
                     isFeatured ? 'rgba(218, 187, 183, 0.16)' : 'rgba(116, 1, 23, 0.2)'
                   }
-                  tiltMax={2.5}
+                  tiltMax={2.4}
                   className={`rounded-xl p-7 transition-colors duration-200 ${
                     isFeatured
                       ? 'border border-wine-red glass-burgundy text-warm-ivory'
@@ -55,22 +55,21 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                           isFeatured ? 'text-dusty-blush' : 'text-muted-text'
                         }`}
                       >
-                        Package {pkg.tierNumber}
+                        Plan {pkg.tierNumber}
                       </span>
                       {isFeatured ? (
-                        <span className="text-xs font-semibold uppercase tracking-[0.08em] text-soft-rose">
-                          Most Popular
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-soft-rose">
+                          MOST POPULAR
                         </span>
                       ) : null}
                     </div>
 
-                    {/* Montserrat Medium 500 — 24px */}
-                    <h3 className="mt-3.5 text-2xl font-medium tracking-tight leading-snug text-warm-ivory">
+                    <h3 className="mt-3.5 text-lg font-semibold tracking-tight leading-snug text-warm-ivory">
                       {pkg.name}
                     </h3>
 
                     <p
-                      className={`mt-2.5 text-sm sm:text-base leading-[1.62] font-normal xl:min-h-[4.5rem] ${
+                      className={`mt-2.5 text-sm leading-[1.62] font-normal xl:min-h-[4.75rem] ${
                         isFeatured ? 'text-soft-rose/90' : 'text-secondary-light'
                       }`}
                     >
@@ -78,15 +77,15 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                     </p>
 
                     <div
-                      className={`mt-6 pt-6 border-t ${
+                      className={`mt-5 pt-5 border-t ${
                         isFeatured ? 'border-muted-rose/45' : 'border-subtle-border'
                       }`}
                     >
-                      <p className="font-display text-4xl tracking-[0.03em] text-warm-ivory tabular-nums leading-none">
+                      <p className="font-display text-5xl tracking-[0.03em] text-warm-ivory tabular-nums leading-none">
                         {pkg.pricePlaceholder}
                       </p>
                       <p
-                        className={`mt-2 text-xs ${
+                        className={`mt-2 text-xs font-medium ${
                           isFeatured ? 'text-dusty-blush' : 'text-muted-text'
                         }`}
                       >
@@ -94,11 +93,11 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                       </p>
                     </div>
 
-                    <ul className="mt-6 space-y-3">
+                    <ul className="mt-6 space-y-2.5">
                       {pkg.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex items-start gap-2.5 text-sm text-warm-ivory"
+                          className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-warm-ivory"
                         >
                           <Check
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
@@ -121,7 +120,7 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                         type="button"
                         onClick={() => onSelectPackage(pkg)}
                         data-cursor-text="Select"
-                        className={`btn-sheen group w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                        className={`btn-sheen group w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.06em] rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                           isFeatured
                             ? 'bg-wine-red hover:bg-burgundy text-warm-ivory border border-dusty-blush/35'
                             : 'bg-elevated-surface hover:bg-burgundy text-warm-ivory border border-subtle-border hover:border-wine-red'

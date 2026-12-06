@@ -106,7 +106,12 @@ export function Navbar({
           {NAV_LINKS.map((link) => {
             const targetHref = currentPath === '/' ? link.href : link.routePath;
             const active = isNavActive(link.routePath);
-            const cursorLabel = link.label === 'About' ? 'Bio' : link.label;
+            const cursorLabel =
+              link.label === 'About'
+                ? 'Bio'
+                : link.label === 'Case Studies'
+                  ? 'Projects'
+                  : link.label;
 
             return (
               <a
@@ -143,7 +148,7 @@ export function Navbar({
               data-cursor-text="Contact"
               className="btn-sheen inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine border border-muted-rose/35 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_10px_24px_-12px_rgba(116,1,23,0.8)]"
             >
-              Start a Project
+              Book a Project
             </button>
           </MagneticWrapper>
 
@@ -201,7 +206,7 @@ export function Navbar({
                 }}
                 className="btn-sheen mt-4 w-full py-3 px-4 text-sm font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine rounded-lg transition-colors cursor-pointer"
               >
-                Start a Project
+                Book a Project
               </button>
             </div>
           </motion.nav>

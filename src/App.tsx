@@ -6,12 +6,15 @@ import { StatsStrip } from './components/StatsStrip';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { TrackRecordSection } from './components/TrackRecordSection';
 import { WhyWorkWithMeSection } from './components/WhyWorkWithMeSection';
 import { PricingSection } from './components/PricingSection';
 import { ProcessSection } from './components/ProcessSection';
+import { TechStackMarquee } from './components/TechStackMarquee';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
+import { FinalCtaProfilesSection } from './components/FinalCtaProfilesSection';
 import { Footer } from './components/Footer';
 import { SeoHead } from './components/SeoHead';
 import {
@@ -78,7 +81,8 @@ export default function App() {
       navigateTo('/contact/');
       return;
     }
-    const contactEl = document.getElementById('contact');
+    const contactEl =
+      document.getElementById('booking') || document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
     }
@@ -92,7 +96,7 @@ export default function App() {
   };
 
   const handleInquireContext = (subject: string) => {
-    setSelectedPackageName('Custom Scope / General Inquiry');
+    setSelectedPackageName('Full Shopify E-Commerce Build');
     setInquiryContextNote(subject);
     setInquiryTriggerCount((c) => c + 1);
     if (currentPath !== '/' && currentPath !== '/contact/') {
@@ -131,9 +135,11 @@ export default function App() {
             onRequestSimilar={handleInquireContext}
             onNavigate={navigateTo}
           />
+          <TrackRecordSection />
           <WhyWorkWithMeSection />
           <PricingSection onSelectPackage={handleSelectPackage} />
           <ProcessSection />
+          <TechStackMarquee />
           <TestimonialsSection />
           <FaqSection />
           <ContactSection
@@ -141,6 +147,7 @@ export default function App() {
             inquiryContextNote={inquiryContextNote}
             inquiryTriggerCount={inquiryTriggerCount}
           />
+          <FinalCtaProfilesSection onBookSlot={scrollToContact} />
         </>
       );
     }

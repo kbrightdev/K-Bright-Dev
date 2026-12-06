@@ -48,9 +48,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               />
               <RevealBlock immediate={true} delay={0.14} yOffset={12}>
                 <p className="text-base leading-[1.7] font-normal text-secondary-light">
-                  K Bright Dev is the personal brand of Pelumi, an independent website developer and
-                  freelancer based in Nigeria, working directly with businesses, startups, and
-                  growing brands worldwide.
+                  {ABOUT_CONTENT.paragraphs[0]}
                 </p>
               </RevealBlock>
               <RevealBlock immediate={true} delay={0.2} yOffset={12}>
@@ -72,7 +70,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     data-cursor-text="Contact"
                     className="btn-sheen group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine rounded-lg transition-colors shadow-[0_12px_28px_-14px_rgba(116,1,23,0.75)]"
                   >
-                    <span>Discuss Your Website</span>
+                    <span>Book a Shopify Project</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </MagneticWrapper>
@@ -82,7 +80,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   data-cursor-text="Projects"
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-warm-ivory glass-card hover:border-muted-rose border border-subtle-border rounded-lg transition-colors"
                 >
-                  <span>Explore Selected Projects</span>
+                  <span>Explore Case Studies</span>
                 </a>
               </RevealBlock>
             </div>
@@ -94,8 +92,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     <img
                       src={BRAND.portraitImage}
                       alt={BRAND.portraitAlt}
-                      width={900}
-                      height={1200}
+                      width={1122}
+                      height={1402}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-top"
                     />
@@ -117,11 +115,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               id="about-practice-heading"
               className="font-sans font-extrabold text-[1.625rem] sm:text-[1.875rem] tracking-[-0.02em] text-warm-ivory"
             >
-              Independent Practice, Global Reach
+              Shopify Craft, Global Delivery
             </h2>
             <p className="text-base leading-relaxed font-normal text-secondary-light">
-              Based in Nigeria, working with clients worldwide. Every project is handled directly
-              by Pelumi from technical discovery to launch.
+              Based in {BRAND.location}, serving clients worldwide remotely. Every Shopify build is
+              handled directly by {BRAND.owner} from discovery to launch.
             </p>
           </RevealBlock>
 

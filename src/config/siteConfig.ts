@@ -1,9 +1,9 @@
 /**
- * Central site & domain configuration for K Bright Dev.
+ * Central site & domain configuration for K Bright.
  *
  * DOMAIN SETUP INSTRUCTIONS:
  * Once your domain is purchased, either:
- *   1. Set SITE_URL and VITE_SITE_URL in your environment (e.g. "https://kbrightdev.com"), OR
+ *   1. Set SITE_URL and VITE_SITE_URL in your environment, OR
  *   2. Enter your purchased domain in CONFIGURED_PRODUCTION_DOMAIN below.
  *
  * Leave blank until a domain is purchased so placeholder canonical URLs are never published.
@@ -11,11 +11,9 @@
 const CONFIGURED_PRODUCTION_DOMAIN = '';
 
 function readRuntimeEnv(key: string): string {
-  // Node.js runtime (server.ts)
   if (typeof process !== 'undefined' && process.env && typeof process.env[key] === 'string') {
     return process.env[key] ?? '';
   }
-  // Vite client runtime
   const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
   if (metaEnv && typeof metaEnv[key] === 'string') {
     return metaEnv[key] ?? '';
@@ -30,10 +28,6 @@ function normalizeOrigin(raw: string): string {
   return trimmed.replace(/\/+$/, '');
 }
 
-/**
- * Returns the configured production domain origin (without trailing slash),
- * or empty string if the final domain has not been purchased/configured yet.
- */
 export function getConfiguredSiteUrl(): string {
   const envUrl =
     readRuntimeEnv('SITE_URL') ||
@@ -42,10 +36,6 @@ export function getConfiguredSiteUrl(): string {
   return normalizeOrigin(envUrl);
 }
 
-/**
- * Resolves an absolute URL ONLY when a production domain is configured.
- * Returns empty string when no domain is configured yet so placeholder canonicals are omitted.
- */
 export function resolveCanonicalUrl(pathname: string): string {
   const base = getConfiguredSiteUrl();
   if (!base) return '';
@@ -61,35 +51,42 @@ export const ANALYTICS_CONFIG = {
   bingSiteVerification: readRuntimeEnv('BING_SITE_VERIFICATION').trim(),
 };
 
-/**
- * Add your real, verified public profile URLs here (e.g. GitHub, LinkedIn, X)
- * so Schema.org `sameAs` only references active public profiles.
- */
-export const VERIFIED_SOCIAL_PROFILES: string[] = [];
+export const VERIFIED_SOCIAL_PROFILES: string[] = [
+  'https://behance.net/babalolapelumi',
+  'https://www.linkedin.com/in/pelumi-babalola-6a772b405/',
+];
 
 export const SITE_IDENTITY = {
-  brandName: 'K Bright Dev',
-  brandWordmark: 'K BRIGHT DEV',
-  developerName: 'Pelumi',
-  jobTitle: 'Independent Website Developer',
+  brandName: 'K Bright',
+  brandWordmark: 'K BRIGHT',
+  developerName: 'Pelumi Babalola',
+  jobTitle: 'Shopify Store Designer & CRO Developer',
+  city: 'Akure',
+  state: 'Ondo State',
   baseCountry: 'Nigeria',
+  location: 'Akure, Ondo State, Nigeria',
   areaServed: 'Worldwide',
   language: 'en',
   locale: 'en_US',
+  email: 'babalolapelumi42@gmail.com',
+  telephone: '+2348162161531',
+  whatsappDisplay: '+234 816 216 1531',
+  whatsappUrl: 'https://wa.me/2348162161531',
+  behanceUrl: 'https://behance.net/babalolapelumi',
+  linkedinUrl: 'https://www.linkedin.com/in/pelumi-babalola-6a772b405/',
   summary:
-    'K Bright Dev is the personal brand of Pelumi, an independent website developer based in Nigeria, working with businesses, startups and growing brands worldwide.',
+    'K Bright by Pelumi Babalola builds high-converting Shopify OS 2.0 stores, custom Liquid themes, and fast, SEO-ready e-commerce brands worldwide.',
   skills: [
-    'Shopify Website Development',
-    'WordPress Website Development',
-    'Squarespace Website Development',
-    'E-commerce Website Development',
-    'Custom Website Development',
-    'React & TypeScript Front-End Engineering',
-    'Website Optimization & Landing Pages',
+    'Shopify OS 2.0',
+    'Custom Liquid',
+    'Conversion Optimization (CRO)',
+    'Speed Optimization',
+    'Dropshipping Setup',
+    'On-Page Shopify SEO',
   ],
-  defaultOgImagePath: '/images/k-bright-dev-social-preview.jpg',
+  defaultOgImagePath: '/assets/aistudio/d7711e1d-0779-4485-855d-d55eea5572c3_1a0deaff.png',
   defaultOgImageAlt:
-    'K Bright Dev — Pelumi, Independent Website Developer based in Nigeria serving clients worldwide',
-  portraitImagePath: '/images/pelumi-k-bright-dev-independent-web-developer-nigeria.jpg',
-  logoPath: '/images/k-bright-dev-logo.svg',
+    'Pelumi Babalola — Shopify Store Designer and CRO Developer at K Bright in Akure, Ondo State, Nigeria',
+  portraitImagePath: '/assets/aistudio/d7711e1d-0779-4485-855d-d55eea5572c3_1a0deaff.png',
+  logoPath: '/favicon.svg',
 };

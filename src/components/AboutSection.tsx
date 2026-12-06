@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ABOUT_CONTENT, BRAND } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
@@ -52,14 +52,32 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
               ))}
             </div>
 
-            <RevealBlock delay={0.22} yOffset={12} className="pt-2">
+            {/* Clean unboxed 6 Core Shopify Skills grid */}
+            <RevealBlock delay={0.18} yOffset={14} className="pt-3 max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dusty-blush pb-3 border-b border-subtle-border">
+                Core Shopify &amp; CRO Capabilities
+              </p>
+              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                {ABOUT_CONTENT.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex items-center gap-2.5 text-sm sm:text-base font-medium text-warm-ivory"
+                  >
+                    <Check className="w-4 h-4 text-dusty-blush shrink-0" aria-hidden="true" />
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
+            </RevealBlock>
+
+            <RevealBlock delay={0.24} yOffset={12} className="pt-2">
               <a
                 href="/about/"
                 onClick={handleAboutLink}
                 data-cursor-text="Bio"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-dusty-blush hover:text-warm-ivory transition-colors underline-offset-4 hover:underline decoration-wine-red"
               >
-                <span>Read full profile &amp; development approach</span>
+                <span>Read full profile &amp; Shopify approach</span>
                 <ArrowUpRight className="w-4 h-4 text-soft-rose transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </RevealBlock>
@@ -77,14 +95,14 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
               <div className="flex items-center justify-between gap-4 pb-6 border-b border-subtle-border">
                 <div>
                   <p className="text-xs font-semibold tracking-[0.14em] uppercase text-dusty-blush">
-                    Developer Specification
+                    Shopify Practice Profile
                   </p>
                   <h3 className="mt-1.5 text-2xl font-medium tracking-tight text-warm-ivory">
-                    {BRAND.owner} · {BRAND.name}
+                    {BRAND.owner} · {BRAND.titleName}
                   </h3>
                 </div>
                 <span className="text-xs font-medium text-muted-text tabular-nums shrink-0">
-                  Nigeria · Global
+                  Akure · Global
                 </span>
               </div>
 

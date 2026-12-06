@@ -22,10 +22,10 @@ export function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <SectionHeading
-              index="08"
+              index="09"
               eyebrow="FAQ"
               title="Common questions before starting a project."
-              description="Answers covering timelines, content preparation, code ownership, and post-launch maintenance."
+              description="Answers covering timelines, Shopify OS 2.0 editability, theme ownership, and post-launch support."
             />
           </div>
 

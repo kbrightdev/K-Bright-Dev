@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { BRAND } from '../data/portfolioData';
+import { BRAND, HERO_METRICS } from '../data/portfolioData';
 import {
   EASE_CINEMATIC,
   KineticHeadline,
@@ -53,7 +53,7 @@ export function Hero({ onStartProject }: HeroProps) {
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-10 lg:gap-14">
-          {/* Left Column: Kinetic Masked Bebas Neue Headline + Staggered Intro */}
+          {/* Left Column: Single H1 Kinetic Masked Bebas Neue Headline */}
           <div className="lg:col-span-7 flex flex-col justify-center gap-7">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
@@ -76,10 +76,10 @@ export function Hero({ onStartProject }: HeroProps) {
               as="h1"
               immediate={true}
               delay={0.05}
-              className="font-display text-[clamp(2.9rem,6.6vw,5.5rem)] tracking-[0.02em] leading-[0.96] text-warm-ivory"
+              className="font-display text-[clamp(2.65rem,5.75vw,4.95rem)] tracking-[0.02em] leading-[0.96] text-warm-ivory"
               segments={[
-                { text: 'Building Professional Websites That ' },
-                { text: 'Move Businesses Forward.', accent: true },
+                { text: 'SHOPIFY STORE DESIGNER & E-COMMERCE DEVELOPER DRIVEN BY ' },
+                { text: 'HIGH-CONVERTING STOREFRONTS', accent: true },
               ]}
             />
 
@@ -89,9 +89,9 @@ export function Hero({ onStartProject }: HeroProps) {
               transition={{ duration: 0.5, delay: 0.24, ease: EASE_CINEMATIC }}
               className="max-w-xl text-base leading-[1.7] font-normal text-secondary-light"
             >
-              K Bright Dev is the personal practice of Pelumi, an independent website developer based
-              in Nigeria, building custom Shopify, WordPress, Squarespace, and e-commerce websites
-              for businesses, startups, and growing brands worldwide.
+              K Bright by Pelumi Babalola builds high-converting Shopify OS 2.0 stores, custom
+              Liquid themes, and fast, SEO-ready e-commerce brands for businesses worldwide—from
+              Akure, Ondo State, Nigeria.
             </motion.p>
 
             <motion.div
@@ -101,45 +101,52 @@ export function Hero({ onStartProject }: HeroProps) {
               className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-1"
             >
               <MagneticWrapper className="w-full sm:w-auto" strength={0.25}>
-                <button
-                  type="button"
-                  onClick={onStartProject}
-                  data-cursor-text="Start"
-                  className="btn-sheen group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold text-warm-ivory bg-wine-red hover:bg-dark-wine border border-muted-rose/40 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_14px_32px_-14px_rgba(116,1,23,0.75)]"
+                <a
+                  href="#projects"
+                  data-cursor-text="Projects"
+                  className="btn-sheen group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-[0.06em] text-warm-ivory bg-wine-red hover:bg-dark-wine border border-muted-rose/40 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_14px_32px_-14px_rgba(116,1,23,0.75)]"
                 >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                  <span>VIEW CASE STUDIES</span>
+                  <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                </a>
               </MagneticWrapper>
 
               <MagneticWrapper className="w-full sm:w-auto" strength={0.18}>
                 <a
-                  href="#projects"
-                  data-cursor-text="Projects"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold text-warm-ivory glass-card hover:border-muted-rose border border-subtle-border rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+                  href="#booking"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onStartProject();
+                  }}
+                  data-cursor-text="Contact"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold uppercase tracking-[0.06em] text-warm-ivory glass-card hover:border-muted-rose border border-subtle-border rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
-                  <span>View Selected Work</span>
-                  <ArrowDownRight className="w-4 h-4 text-dusty-blush transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                  <span>BOOK A PROJECT</span>
+                  <ArrowUpRight className="w-4 h-4 text-dusty-blush transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </MagneticWrapper>
             </motion.div>
 
-            {/* Clean unboxed discipline summary line */}
+            {/* Sub-stats row: 5+ Years Experience · 100+ Shopify Stores Launched · 100% Client Satisfaction */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.42, ease: EASE_CINEMATIC }}
-              className="pt-4 border-t border-subtle-border flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-normal text-muted-text"
+              className="pt-4 border-t border-subtle-border flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium text-secondary-light tabular-nums"
             >
-              <span>Shopify &amp; E-commerce</span>
-              <span aria-hidden="true" className="text-wine-red font-bold">
-                ·
-              </span>
-              <span>WordPress &amp; Squarespace</span>
-              <span aria-hidden="true" className="text-wine-red font-bold">
-                ·
-              </span>
-              <span>Custom Web &amp; Speed Optimization</span>
+              {HERO_METRICS.map((item, index) => (
+                <div key={item.label} className="inline-flex items-center gap-x-4">
+                  <span>
+                    <strong className="font-semibold text-warm-ivory">{item.value}</strong>{' '}
+                    <span className="text-muted-text">{item.label}</span>
+                  </span>
+                  {index < HERO_METRICS.length - 1 ? (
+                    <span aria-hidden="true" className="text-wine-red font-bold">
+                      ·
+                    </span>
+                  ) : null}
+                </div>
+              ))}
             </motion.div>
           </div>
 
@@ -155,7 +162,7 @@ export function Hero({ onStartProject }: HeroProps) {
               <div className="relative w-full aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[540px] rounded-lg overflow-hidden bg-near-black">
                 {!imageError ? (
                   <motion.img
-                    src="/assets/aistudio/My_profile_pic1_06ba0f59.png"
+                    src="/assets/aistudio/d7711e1d-0779-4485-855d-d55eea5572c3_1a0deaff.png"
                     alt={BRAND.portraitAlt}
                     width={1122}
                     height={1402}
@@ -192,14 +199,14 @@ export function Hero({ onStartProject }: HeroProps) {
                       {BRAND.owner}
                     </p>
                     <p className="text-xs sm:text-sm text-dusty-blush">
-                      Founder · {BRAND.name}
+                      Founder · {BRAND.titleName}
                     </p>
                   </div>
                   <div className="sm:text-right">
                     <p className="text-xs font-semibold tracking-[0.06em] uppercase text-soft-rose tabular-nums">
-                      React · TypeScript
+                      Shopify OS 2.0 · Custom Liquid
                     </p>
-                    <p className="text-[11px] text-secondary-light">Full-Cycle Builds</p>
+                    <p className="text-[11px] text-secondary-light">Akure, Nigeria · Global Remote</p>
                   </div>
                 </motion.div>
               </div>

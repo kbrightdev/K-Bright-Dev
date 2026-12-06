@@ -35,7 +35,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
 
           <p className="text-base leading-relaxed font-normal text-secondary-light">
             The page you requested does not exist or may have moved. Use the links below to explore
-            K Bright Dev services, portfolio projects, or get in touch with Pelumi.
+            {BRAND.titleName} Shopify services, case studies, or get in touch with {BRAND.owner}.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">

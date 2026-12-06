@@ -28,10 +28,10 @@ function VideoShowcaseCard({
       tabIndex={isDuplicate ? -1 : 0}
       aria-label={`Inspect ${project.title} interactive video showcase`}
       data-cursor-text="Inspect"
-      className="group relative w-[300px] sm:w-[370px] lg:w-[420px] shrink-0 mx-2.5 sm:mx-3.5 text-left rounded-xl border border-subtle-border hover:border-wine-red glass-card overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1 shadow-[0_20px_48px_-24px_rgba(0,0,0,0.9)] hover:shadow-[0_28px_60px_-20px_rgba(116,1,23,0.48)] cursor-pointer"
+      className="group relative w-[235px] sm:w-[265px] lg:w-[295px] shrink-0 mx-2 sm:mx-2.5 text-left rounded-xl border border-subtle-border hover:border-wine-red glass-card overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5 shadow-[0_16px_36px_-20px_rgba(0,0,0,0.9)] hover:shadow-[0_22px_48px_-16px_rgba(116,1,23,0.48)] cursor-pointer"
     >
-      {/* HTML5 Video / Animated Storefront Mockup Stage */}
-      <div className="relative aspect-video w-full overflow-hidden bg-near-black border-b border-subtle-border">
+      {/* Compact HTML5 Video / Animated Storefront Mockup Card with Overlaid Title */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-near-black">
         {hasVideoSource ? (
           <video
             autoPlay
@@ -67,36 +67,38 @@ function VideoShowcaseCard({
           </>
         )}
 
+        {/* Rich bottom scrim so website name & title stay crisp on every card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-near-black/80 via-near-black/15 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-near-black/95 via-near-black/45 to-transparent"
         />
 
         {/* Hover "Click to Inspect" Badge */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-near-black/35 backdrop-blur-[2px]">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-dusty-blush/50 glass-burgundy px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-warm-ivory shadow-lg">
-            <Play className="w-3.5 h-3.5 fill-warm-ivory text-warm-ivory" />
+        <div className="pointer-events-none absolute inset-0 pb-8 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-near-black/35 backdrop-blur-[2px]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-dusty-blush/50 glass-burgundy px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-warm-ivory shadow-lg">
+            <Play className="w-3 h-3 fill-warm-ivory text-warm-ivory" />
             <span>Click to Inspect</span>
           </span>
         </div>
 
-        {/* Bottom-right Play / Expand Icon */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-3 right-3 w-8 h-8 rounded-lg border border-muted-rose/45 bg-near-black/80 backdrop-blur-md flex items-center justify-center text-soft-rose group-hover:bg-wine-red group-hover:border-dusty-blush/60 group-hover:text-warm-ivory transition-colors"
-        >
-          <Maximize2 className="w-3.5 h-3.5" />
-        </div>
-      </div>
+        {/* Website Name, Category Title & Expand Icon Overlaid on Card */}
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 flex items-end justify-between gap-2.5">
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-dusty-blush truncate leading-tight">
+              {project.marqueeCategory}
+            </p>
+            <h3 className="mt-0.5 text-sm sm:text-[15px] font-semibold tracking-tight text-warm-ivory truncate leading-snug group-hover:text-soft-rose transition-colors">
+              {project.title}
+            </h3>
+          </div>
 
-      {/* Card Footer Copy */}
-      <div className="p-4 sm:p-5 space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-dusty-blush truncate">
-          {project.marqueeCategory}
-        </p>
-        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-warm-ivory truncate group-hover:text-soft-rose transition-colors">
-          {project.title}
-        </h3>
+          <div
+            aria-hidden="true"
+            className="w-7 h-7 rounded-md border border-muted-rose/45 bg-near-black/80 backdrop-blur-md flex items-center justify-center text-soft-rose group-hover:bg-wine-red group-hover:border-dusty-blush/60 group-hover:text-warm-ivory transition-colors shrink-0"
+          >
+            <Maximize2 className="w-3 h-3" />
+          </div>
+        </div>
       </div>
     </button>
   );
@@ -116,10 +118,10 @@ export function VideoShowcaseMarquee({ onBookSimilar }: VideoShowcaseMarqueeProp
     <section
       id="video-showcase"
       aria-label="Shopify Storefront Video Previews"
-      className="relative py-12 sm:py-16 bg-near-black border-b border-subtle-border overflow-hidden"
+      className="relative py-9 sm:py-12 bg-near-black border-b border-subtle-border overflow-hidden"
     >
       {/* Subtle top header strip */}
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 mb-8 flex flex-wrap items-center justify-between gap-3">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dusty-blush">
           Live Shopify Storefront Showcases
         </p>
@@ -139,9 +141,9 @@ export function VideoShowcaseMarquee({ onBookSimilar }: VideoShowcaseMarqueeProp
       />
 
       {/* Dual-Row Directional Marquee */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {/* Top Row: Scrolling Left */}
-        <div className="video-marquee-row overflow-hidden py-2">
+        <div className="video-marquee-row overflow-hidden py-1.5">
           <div className="animate-marquee-left items-stretch">
             {topRowItems.map((project, idx) => (
               <div
@@ -159,7 +161,7 @@ export function VideoShowcaseMarquee({ onBookSimilar }: VideoShowcaseMarqueeProp
         </div>
 
         {/* Bottom Row: Scrolling Right */}
-        <div className="video-marquee-row overflow-hidden py-2">
+        <div className="video-marquee-row overflow-hidden py-1.5">
           <div className="animate-marquee-right items-stretch">
             {bottomRowItems.map((project, idx) => (
               <div

@@ -62,13 +62,9 @@ export function Hero({ onStartProject }: HeroProps) {
               className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-dusty-blush"
             >
               <span>{BRAND.owner}</span>
-              <motion.span
-                aria-hidden="true"
-                initial={prefersReduced ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.55, delay: 0.12, ease: EASE_CINEMATIC }}
-                className="w-7 h-px bg-wine-red origin-left"
-              />
+              <span aria-hidden="true" className="text-muted-rose">
+                ·
+              </span>
               <span className="text-soft-rose">{BRAND.role}</span>
             </motion.div>
 

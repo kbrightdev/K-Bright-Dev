@@ -1,10 +1,96 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { ACHIEVEMENT_STATS } from '../data/portfolioData';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
+import { ACHIEVEMENT_STATS, type StatItem } from '../data/portfolioData';
 import { EASE_CINEMATIC } from './motion/MotionPrimitives';
 
-export function StatsStrip() {
-  const prefersReduced = useReducedMotion();
+interface CountUpStatCardProps {
+  stat: StatItem;
+  index: number;
+  borderClasses: string;
+}
 
+function CountUpStatCard({ stat, index, borderClasses }: CountUpStatCardProps) {
+  const prefersReduced = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.35 });
+  const [displayNumber, setDisplayNumber] = useState<number>(
+    prefersReduced ? stat.countTo : stat.countFrom
+  );
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplayNumber(stat.countTo);
+      return;
+    }
+
+    if (!isInView) return;
+
+    let frameId = 0;
+    let startTimestamp: number | null = null;
+    const durationMs = 1450;
+    const from = stat.countFrom;
+    const delta = stat.countTo - from;
+
+    const tick = (timestamp: number) => {
+      if (startTimestamp === null) {
+        startTimestamp = timestamp;
+      }
+
+      const elapsed = timestamp - startTimestamp;
+      const progress = Math.min(elapsed / durationMs, 1);
+      // Cubic ease-out for smooth deceleration at final benchmark
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const nextValue = Math.round(from + delta * eased);
+
+      setDisplayNumber(nextValue);
+
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(tick);
+      } else {
+        setDisplayNumber(stat.countTo);
+      }
+    };
+
+    const delayTimeout = window.setTimeout(() => {
+      frameId = window.requestAnimationFrame(tick);
+    }, index * 90);
+
+    return () => {
+      window.clearTimeout(delayTimeout);
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, [isInView, prefersReduced, stat.countFrom, stat.countTo, index]);
+
+  const formattedValue = `${displayNumber}${stat.countSuffix}`;
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.48,
+        delay: index * 0.08,
+        ease: EASE_CINEMATIC,
+      }}
+      className={`group py-7 sm:py-8 lg:py-9 transition-colors duration-200 hover:bg-burgundy/40 ${borderClasses}`}
+    >
+      <p
+        aria-label={stat.value}
+        className="font-display text-4xl sm:text-5xl tracking-[0.04em] text-warm-ivory tabular-nums leading-none transition-transform duration-200 group-hover:translate-x-0.5"
+      >
+        {formattedValue}
+      </p>
+      <p className="mt-2.5 text-sm font-medium text-soft-rose">{stat.label}</p>
+      <p className="mt-1 text-xs text-dusty-blush">{stat.placeholderNote}</p>
+    </motion.div>
+  );
+}
+
+export function StatsStrip() {
   return (
     <section
       aria-label="Achievement Statistics"
@@ -31,24 +117,12 @@ export function StatsStrip() {
               .join(' ');
 
             return (
-              <motion.div
+              <CountUpStatCard
                 key={stat.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.48,
-                  delay: idx * 0.08,
-                  ease: EASE_CINEMATIC,
-                }}
-                className={`group py-7 sm:py-8 lg:py-9 transition-colors duration-200 hover:bg-burgundy/40 ${borderClasses}`}
-              >
-                <p className="font-display text-4xl sm:text-5xl tracking-[0.04em] text-warm-ivory tabular-nums leading-none transition-transform duration-200 group-hover:translate-x-0.5">
-                  {stat.value}
-                </p>
-                <p className="mt-2.5 text-sm font-medium text-soft-rose">{stat.label}</p>
-                <p className="mt-1 text-xs text-dusty-blush">{stat.placeholderNote}</p>
-              </motion.div>
+                stat={stat}
+                index={idx}
+                borderClasses={borderClasses}
+              />
             );
           })}
         </div>

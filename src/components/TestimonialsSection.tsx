@@ -11,7 +11,6 @@ export function TestimonialsSection() {
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="08"
           eyebrow="Client Feedback"
           title="Trusted By E-Commerce Brands That Want To Scale."
           description="Direct feedback from founders and creative leads partnering with Pelumi Babalola at K Bright for custom Shopify storefronts and CRO redesigns."

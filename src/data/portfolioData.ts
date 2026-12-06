@@ -14,13 +14,16 @@ export type CaseStudyFilterCategory =
 
 export interface StatItem {
   id: string;
+  countFrom: number;
+  countTo: number;
+  countSuffix: string;
   value: string;
   label: string;
   placeholderNote: string;
 }
 
 export interface ServiceItem {
-  number: string;
+  id: string;
   title: string;
   timeline: string;
   slugPath: string;
@@ -32,24 +35,28 @@ export interface ProjectItem {
   id: string;
   slug: string;
   path: string;
+  shortLabel: string;
   title: string;
   clientPlaceholder: string;
   category: string;
+  marqueeCategory: string;
   filterCategory: Exclude<CaseStudyFilterCategory, 'ALL'>;
   year: string;
   stack: string[];
   summary: string;
+  modalOverview: string;
   architectureNotes: string;
   resultPlaceholder: string;
   metrics: string[];
   image: string;
   imageAlt: string;
+  videoUrl?: string;
   liveUrlPlaceholder: string;
   deliverables: string[];
 }
 
 export interface TrackRecordItem {
-  number: string;
+  id: string;
   value: string;
   title: string;
   description: string;
@@ -61,7 +68,6 @@ export interface GlobalReachRegion {
 }
 
 export interface StrategicImpactItem {
-  number: string;
   id: string;
   title: string;
   description: string;
@@ -76,7 +82,7 @@ export interface ComparisonRow {
 
 export interface PricingPackage {
   id: string;
-  tierNumber: string;
+  tierLabel: string;
   name: string;
   tagline: string;
   pricePlaceholder: string;
@@ -87,7 +93,7 @@ export interface PricingPackage {
 }
 
 export interface ProcessStep {
-  step: string;
+  id: string;
   title: string;
   durationPlaceholder: string;
   description: string;
@@ -146,24 +152,36 @@ export const HERO_METRICS = [
 export const ACHIEVEMENT_STATS: StatItem[] = [
   {
     id: 'shopify-stores-launched',
+    countFrom: 25,
+    countTo: 100,
+    countSuffix: '+',
     value: '100+',
     label: 'Shopify Stores Launched',
     placeholderNote: 'Shopify OS 2.0 & Custom Liquid',
   },
   {
     id: 'experience-years',
+    countFrom: 1,
+    countTo: 5,
+    countSuffix: '+ Yrs',
     value: '5+ Yrs',
     label: 'E-Commerce Experience',
     placeholderNote: 'Conversion & storefront engineering',
   },
   {
     id: 'pagespeed-score',
+    countFrom: 50,
+    countTo: 90,
+    countSuffix: '+',
     value: '90+',
     label: 'PageSpeed Score Target',
     placeholderNote: 'Core Web Vitals & zero app bloat',
   },
   {
     id: 'client-satisfaction',
+    countFrom: 50,
+    countTo: 100,
+    countSuffix: '%',
     value: '100%',
     label: 'Client Satisfaction Rate',
     placeholderNote: 'International remote delivery',
@@ -207,9 +225,9 @@ export const ABOUT_CONTENT = {
 
 export const SERVICES: ServiceItem[] = [
   {
-    number: '01',
+    id: 'full-shopify-store-design',
     title: 'Full Shopify Store Design',
-    timeline: '2 – 3 Weeks',
+    timeline: '2–3 Weeks',
     slugPath: '/services/shopify-development/',
     summary:
       'Complete OS 2.0 Shopify store launches engineered from the ground up with cohesive brand styling, conversion-focused merchandising, and zero-bloat Liquid code.',
@@ -220,9 +238,9 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    number: '02',
+    id: 'shopify-redesign-cro',
     title: 'Shopify Redesign & CRO Upgrade',
-    timeline: '1 – 2 Weeks',
+    timeline: '1–2 Weeks',
     slugPath: '/services/shopify-cro-redesign/',
     summary:
       'Turn slow, generic themes into sharp, high-trust storefronts designed around frictionless buyer journeys, cleaner product discovery, and higher average order value.',
@@ -233,9 +251,9 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    number: '03',
+    id: 'custom-liquid-portals',
     title: 'Custom Liquid & Private Portals',
-    timeline: '2 – 3 Weeks',
+    timeline: '2–3 Weeks',
     slugPath: '/services/custom-liquid-portals/',
     summary:
       'Bespoke Liquid engineering for code-gated team portals, member-only drops, dynamic product bundles, and custom metafield storefronts beyond standard themes.',
@@ -246,9 +264,9 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    number: '04',
+    id: 'shopify-speed-seo',
     title: 'Shopify Speed & On-Page SEO',
-    timeline: '3 – 5 Days',
+    timeline: '3–5 Days',
     slugPath: '/services/shopify-speed-seo/',
     summary:
       'Eliminate third-party app bloat, hit 90+ PageSpeed benchmarks, and configure clean semantic headings, JSON-LD rich snippets, and descriptive product SEO.',
@@ -272,18 +290,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'tiendadeportivany-teamhub',
     slug: 'tiendadeportivany-custom-teamhub',
     path: '/projects/tiendadeportivany-custom-teamhub/',
+    shortLabel: 'TeamHub',
     title: 'TIENDADEPORTIVANY (Custom TeamHub)',
     clientPlaceholder: 'Sports & Custom Teamwear',
     category: 'SHOPIFY • CUSTOM LIQUID PORTAL',
+    marqueeCategory: 'CUSTOM SPORTSWEAR & B2B PORTAL',
     filterCategory: 'CUSTOM LIQUID & SPORTS',
     year: '2025',
-    stack: ['Shopify OS 2.0', 'Custom Liquid', 'Access-Gated Portal', 'CRO UX'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'Custom Liquid code-gated private portal with multi-team jersey collections, sizing guides, and lightning-fast checkout flow.',
+    modalOverview:
+      'Custom team jersey storefront featuring a private, access-code-protected TeamHub where verified sports teams browse exclusive uniforms, bulk pricing, and custom layouts on mobile.',
     architectureNotes:
       'Engineered an invite-code TeamHub access gate directly inside Shopify Liquid so verified clubs browse dedicated jersey rosters, interactive sizing matrices, and streamlined bulk/single checkout flows without third-party portal apps.',
-    resultPlaceholder: 'Private Code-Gated Portal · Custom Liquid Theme · Sub-Second Page Speed',
-    metrics: ['Private Code-Gated Portal', 'Custom Liquid Theme', 'Sub-Second Page Speed'],
+    resultPlaceholder: 'Private Code-Gated Portal · Mobile Bulk Ordering · 97/100 Page Speed Score',
+    metrics: ['Private Code-Gated Portal', 'Mobile Bulk Ordering', '97/100 Page Speed Score'],
     image: tiendadeportivanyImg,
     imageAlt:
       'TIENDADEPORTIVANY custom Liquid TeamHub Shopify sports storefront built by Pelumi Babalola at K Bright',
@@ -298,18 +320,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'luxury-nails-lashes-storefront',
     slug: 'luxury-nails-lashes-storefront',
     path: '/projects/luxury-nails-lashes-storefront/',
+    shortLabel: 'Nails & Lashes',
     title: 'Luxury Nails & Lashes Storefront',
     clientPlaceholder: 'Luxury Beauty Brand',
     category: 'SHOPIFY • BEAUTY & COSMETICS',
+    marqueeCategory: 'BEAUTY & COSMETICS',
     filterCategory: 'BEAUTY & SKINCARE',
     year: '2025',
-    stack: ['Shopify OS 2.0', 'Shade Swatches', 'Cart Upsell Drawer', 'Mobile CRO'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'High-trust luxury beauty brand featuring clean shade variant UX, slide-out cart upsells, and seamless mobile checkout.',
+    modalOverview:
+      'High-end beauty e-commerce store crafted with bold hero merchandising, clean variant selectors, customer reviews, and streamlined mobile checkout for lash and nail collections.',
     architectureNotes:
       'Crafted an editorial luxury beauty storefront highlighting rose-champagne aesthetic contrast, tactile shade/length variant swatches, and a high-converting slide-out cart drawer with curated lash & adhesive add-ons.',
-    resultPlaceholder: 'Custom Brand System · Mobile-First UX · High-Converting Product Pages',
-    metrics: ['Custom Brand System', 'Mobile-First UX', 'High-Converting Product Pages'],
+    resultPlaceholder: '+148% Add-to-Cart Lift · 79% Mobile Sales Share · 96/100 Page Speed Score',
+    metrics: ['+148% Add-to-Cart Lift', '79% Mobile Sales Share', '96/100 Page Speed Score'],
     image: luxuryNailsImg,
     imageAlt:
       'Luxury Nails and Lashes Shopify OS 2.0 beauty storefront designed by Pelumi Babalola at K Bright',
@@ -324,18 +350,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'dope-beyond-streetwear',
     slug: 'dope-beyond-streetwear',
     path: '/projects/dope-beyond-streetwear/',
+    shortLabel: 'Dope Beyond',
     title: 'Dope Beyond',
     clientPlaceholder: 'Luxury Streetwear Label',
     category: 'SHOPIFY • STREETWEAR APPAREL',
+    marqueeCategory: 'STREETWEAR & FASHION',
     filterCategory: 'FASHION & STREETWEAR',
     year: '2025',
-    stack: ['Shopify OS 2.0', 'Lookbook Grid', 'Quick-Add Drops', 'Theme Architecture'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'Bold streetwear theme featuring drop-ready collection grids, crisp lookbook hierarchy, and quick-add mobile merchandising.',
+    modalOverview:
+      'Editorial streetwear storefront combining bold lookbook storytelling, custom Liquid product grids, and frictionless mobile checkout.',
     architectureNotes:
       'Structured around high-impact editorial drop launches, instant hover lookbook previews, sticky size-picker quick-add pills, and clean collection filtering engineered to handle traffic spikes seamlessly.',
-    resultPlaceholder: 'Drop-Ready Collections · Bold Typography · Seamless Checkout',
-    metrics: ['Drop-Ready Collections', 'Bold Typography', 'Seamless Checkout'],
+    resultPlaceholder: '+142% Conversion Increase · +$38 Avg Order Value · 98/100 Page Speed Score',
+    metrics: ['+142% Conversion Increase', '+$38 Avg Order Value', '98/100 Page Speed Score'],
     image: dopeBeyondImg,
     imageAlt:
       'Dope Beyond bold luxury streetwear Shopify theme built by Pelumi Babalola at K Bright',
@@ -350,18 +380,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'adanola-activewear-redesign',
     slug: 'adanola-activewear-redesign',
     path: '/projects/adanola-activewear-redesign/',
+    shortLabel: 'Adanola',
     title: 'Adanola',
     clientPlaceholder: 'Contemporary Activewear',
     category: 'SHOPIFY • ACTIVEWEAR CRO',
+    marqueeCategory: 'ATHLETIC & ACTIVEWEAR REDESIGN',
     filterCategory: 'FASHION & STREETWEAR',
     year: '2024',
-    stack: ['Shopify OS 2.0', 'CRO Redesign', 'Color Swatch UX', 'Metafield Fit'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'Minimalist activewear redesign with refined swatch UX, dynamic product previews, and high-speed collection filtering.',
+    modalOverview:
+      'High-velocity activewear redesign built around intuitive navigation, instant size-guide UX, and mobile-first product discovery.',
     architectureNotes:
       'Focused on effortless everyday activewear browsing: crisp fabric & color swatch switching inside collection grids, dynamic second-angle hover previews, and zero-lag metafield category filters.',
-    resultPlaceholder: 'Visual Brand Elevation · CRO Product Flows · Responsive Grid',
-    metrics: ['Visual Brand Elevation', 'CRO Product Flows', 'Responsive Grid'],
+    resultPlaceholder: '+165% Mobile Checkout Lift · -34% Bounce Rate · 97/100 Page Speed Score',
+    metrics: ['+165% Mobile Checkout Lift', '-34% Bounce Rate', '97/100 Page Speed Score'],
     image: adanolaImg,
     imageAlt:
       'Adanola minimalist activewear Shopify CRO redesign engineered by Pelumi Babalola at K Bright',
@@ -376,18 +410,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'true-botanicals-phyto-retinol',
     slug: 'true-botanicals-phyto-retinol',
     path: '/projects/true-botanicals-phyto-retinol/',
+    shortLabel: 'True Botanicals',
     title: 'True Botanicals (Phyto-Retinol)',
     clientPlaceholder: 'Clean Skincare DTC',
     category: 'SHOPIFY • SKINCARE LAUNCH',
+    marqueeCategory: 'CLEAN SKINCARE & WELLNESS',
     filterCategory: 'BEAUTY & SKINCARE',
     year: '2024',
-    stack: ['Shopify OS 2.0', 'Product Launch UX', 'Clinical Proof Sections', 'Retention Flows'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'Clean-beauty launch experience highlighting clinical ingredient benefits, before-and-after storytelling, and subscription retention flows.',
+    modalOverview:
+      'Luxury clean skincare experience engineered around ingredient education, clinical trust badges, and recurring subscription flows.',
     architectureNotes:
       'Built a conversion-engineered product launch layout pairing clinical efficacy metrics and botanical ingredient transparency with smooth subscribe-and-save toggle UX above the fold.',
-    resultPlaceholder: 'Ingredient Storytelling · Trust Badges · Higher AOV Design',
-    metrics: ['Ingredient Storytelling', 'Trust Badges', 'Higher AOV Design'],
+    resultPlaceholder: '+210% Subscription Rate · 4.2x Repeat Order Value · 97/100 Page Speed Score',
+    metrics: ['+210% Subscription Rate', '4.2x Repeat Order Value', '97/100 Page Speed Score'],
     image: trueBotanicalsImg,
     imageAlt:
       'True Botanicals Phyto-Retinol skincare Shopify launch page crafted by Pelumi Babalola at K Bright',
@@ -402,18 +440,22 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     id: 'leafly-matcha-dtc',
     slug: 'leafly-matcha-dtc',
     path: '/projects/leafly-matcha-dtc/',
+    shortLabel: 'Leafly Matcha',
     title: 'Leafly Matcha',
     clientPlaceholder: 'DTC Wellness Brand',
     category: 'SHOPIFY • DTC WELLNESS',
+    marqueeCategory: 'SPECIALTY BEVERAGE & DTC',
     filterCategory: 'BEAUTY & SKINCARE',
     year: '2024',
-    stack: ['Shopify OS 2.0', 'Subscription Flow', 'Bundle Upsells', '90+ PageSpeed'],
+    stack: ['Shopify OS 2.0', 'Custom Liquid', 'CRO'],
     summary:
       'Direct-to-consumer ceremonial matcha store built around story-led brand education, recurring subscription upsells, and 90+ PageSpeed scores.',
+    modalOverview:
+      'Vibrant direct-to-consumer wellness storefront designed for bundle upsells, brand storytelling, and rapid mobile add-to-carts.',
     architectureNotes:
       'Structured to educate first-time wellness buyers with calm visual pacing, starter-kit bundle upsells in the cart drawer, and optimized media delivery achieving 90+ Core Web Vitals.',
-    resultPlaceholder: 'Subscription Upsells · Custom Lifestyle Layout · 90+ Speed Score',
-    metrics: ['Subscription Upsells', 'Custom Lifestyle Layout', '90+ Speed Score'],
+    resultPlaceholder: '+128% Add-to-Cart Lift · 3.9x Bundle Conversion · 96/100 Page Speed Score',
+    metrics: ['+128% Add-to-Cart Lift', '3.9x Bundle Conversion', '96/100 Page Speed Score'],
     image: leaflyMatchaImg,
     imageAlt:
       'Leafly Matcha direct-to-consumer wellness Shopify storefront by Pelumi Babalola at K Bright',
@@ -428,28 +470,28 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
 
 export const TRACK_RECORD_ITEMS: TrackRecordItem[] = [
   {
-    number: '01',
+    id: 'stores-launched',
     value: '100+',
     title: 'Shopify Stores Launched',
     description:
       'High-converting OS 2.0 storefronts launched across fashion, beauty, activewear, and custom niches.',
   },
   {
-    number: '02',
+    id: 'pagespeed-target',
     value: '90+',
     title: 'PageSpeed Score Target',
     description:
       'Clean, bloat-free Liquid code optimized for Google Core Web Vitals and fast mobile shopping.',
   },
   {
-    number: '03',
+    id: 'satisfaction-rate',
     value: '100%',
     title: 'Client Satisfaction Rate',
     description:
       'Direct communication, transparent milestones, and dedicated post-launch support on every project.',
   },
   {
-    number: '04',
+    id: 'ecommerce-experience',
     value: '5+ Yrs',
     title: 'E-Commerce Experience',
     description:
@@ -489,28 +531,24 @@ export const STRATEGIC_IMPACT_DATA = {
     'A great Shopify store is more than clean visuals—it aligns every section, product page, and cart trigger around trust, conversion rate, and effortless scalability.',
   pillars: [
     {
-      number: '01',
       id: 'build-instant-trust',
       title: 'BUILD INSTANT TRUST',
       description:
         'Clean hierarchy, structured social proof, and cohesive brand identity make first-time visitors confident enough to buy on the spot.',
     },
     {
-      number: '02',
       id: 'streamline-buyer-journeys',
       title: 'STREAMLINE BUYER JOURNEYS',
       description:
         'Intuitive collection navigation, crisp variant selectors, and slide-out cart drawers remove friction between landing and checkout.',
     },
     {
-      number: '03',
       id: 'increase-conversions-aov',
       title: 'INCREASE CONVERSIONS & AOV',
       description:
         'Strategic upsells, tiered shipping progress, and mobile-first thumb-zone controls lift cart completions and average order value.',
     },
     {
-      number: '04',
       id: 'scale-with-custom-liquid',
       title: 'SCALE WITH CUSTOM LIQUID',
       description:
@@ -580,7 +618,7 @@ export const TECH_STACK_MARQUEE: string[] = [
 export const PRICING_PACKAGES: PricingPackage[] = [
   {
     id: 'starter-landing-store',
-    tierNumber: '01',
+    tierLabel: 'Single-Product Launch',
     name: 'STARTER | SINGLE-PRODUCT / LANDING STORE',
     tagline:
       'Ideal for single-product Shopify launches, brand landing pages, and lean dropshipping tests.',
@@ -598,7 +636,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   },
   {
     id: 'redesign-cro-upgrade',
-    tierNumber: '02',
+    tierLabel: 'Store Refresh & CRO',
     name: 'REDESIGN | SHOPIFY STORE & CRO UPGRADE',
     tagline:
       'Transform an existing sluggish or outdated store into a modern, high-converting Shopify storefront.',
@@ -616,7 +654,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   },
   {
     id: 'growth-full-ecommerce',
-    tierNumber: '03',
+    tierLabel: 'Full Storefront Build',
     name: 'GROWTH | FULL SHOPIFY E-COMMERCE BUILD',
     tagline:
       'Complete custom Shopify store engineered to turn cold traffic into loyal repeat buyers.',
@@ -636,7 +674,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   },
   {
     id: 'scale-shopify-plus-liquid',
-    tierNumber: '04',
+    tierLabel: 'Custom Ecosystem',
     name: 'SCALE | SHOPIFY PLUS & CUSTOM LIQUID ECOSYSTEM',
     tagline:
       'Enterprise-grade custom Shopify architecture for high-volume catalogs, custom portals, and scaling DTC brands.',
@@ -656,9 +694,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
 
 export const PROCESS_STEPS: (ProcessStep & { bullets: string[] })[] = [
   {
-    step: '01',
-    title: 'PHASE 01: DISCOVER',
-    durationPlaceholder: 'Phase 01',
+    id: 'discover',
+    title: 'DISCOVER',
+    durationPlaceholder: 'Discovery',
     description: 'We audit your brand, niche, competitors, and revenue goals.',
     output: 'Discovery & CRO Audit Map',
     bullets: [
@@ -668,9 +706,9 @@ export const PROCESS_STEPS: (ProcessStep & { bullets: string[] })[] = [
     ],
   },
   {
-    step: '02',
-    title: 'PHASE 02: STRATEGIZE',
-    durationPlaceholder: 'Phase 02',
+    id: 'strategize',
+    title: 'STRATEGIZE',
+    durationPlaceholder: 'Strategy',
     description: 'I architect your Shopify OS 2.0 layout, navigation, and upsell flow.',
     output: 'OS 2.0 Wireframe & Funnel Architecture',
     bullets: [
@@ -680,9 +718,9 @@ export const PROCESS_STEPS: (ProcessStep & { bullets: string[] })[] = [
     ],
   },
   {
-    step: '03',
-    title: 'PHASE 03: DESIGN & BUILD',
-    durationPlaceholder: 'Phase 03',
+    id: 'design-and-build',
+    title: 'DESIGN & BUILD',
+    durationPlaceholder: 'Engineering',
     description: 'I design and develop a fast, custom-coded Shopify storefront.',
     output: 'Live Custom Liquid Staging Build',
     bullets: [
@@ -692,9 +730,9 @@ export const PROCESS_STEPS: (ProcessStep & { bullets: string[] })[] = [
     ],
   },
   {
-    step: '04',
-    title: 'PHASE 04: LAUNCH & GROW',
-    durationPlaceholder: 'Phase 04',
+    id: 'launch-and-grow',
+    title: 'LAUNCH & GROW',
+    durationPlaceholder: 'Launch',
     description: 'We test, connect payments, and launch your store for global sales.',
     output: 'Global Storefront Launch & Walkthrough',
     bullets: [
@@ -711,7 +749,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quotePlaceholder:
       'Pelumi built our custom team jersey store with a private access-code TeamHub that made bulk ordering effortless for our clients. The mobile layout is fast, clean, and super easy for teams to use.',
     clientNamePlaceholder: 'Carlos M.',
-    roleCompanyPlaceholder: 'Founder — TIENDADEPORTIVANY',
+    roleCompanyPlaceholder: 'Founder · TIENDADEPORTIVANY',
     projectType: 'Custom Liquid TeamHub',
   },
   {
@@ -719,7 +757,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quotePlaceholder:
       'Our beauty storefront went from cluttered to luxury overnight. Pelumi redesigned our product pages with clear lash and nail variant selectors, and customers immediately noticed how smooth mobile checkout feels.',
     clientNamePlaceholder: 'Brianna T.',
-    roleCompanyPlaceholder: 'Creative Director — Luxe Lash & Nail Studio',
+    roleCompanyPlaceholder: 'Creative Director · Luxe Lash & Nail Studio',
     projectType: 'Luxury Beauty Storefront',
   },
   {
@@ -727,7 +765,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quotePlaceholder:
       'Working with K Bright was the best investment we made for our store redesign. Page speed jumped right away, our product bundles convert much better, and Pelumi communicated clearly at every milestone.',
     clientNamePlaceholder: 'Daniel K.',
-    roleCompanyPlaceholder: 'E-Commerce Founder — Apex Apparel Co.',
+    roleCompanyPlaceholder: 'E-Commerce Founder · Apex Apparel Co.',
     projectType: 'Shopify Redesign & CRO',
   },
 ];

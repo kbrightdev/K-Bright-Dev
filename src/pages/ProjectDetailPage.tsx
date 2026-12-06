@@ -89,7 +89,7 @@ export function ProjectDetailPage({
               {project.resultPlaceholder}
             </p>
             <p className="text-sm font-medium text-soft-rose">
-              Developed by {BRAND.owner} ({BRAND.titleName}) — {BRAND.locationLine}
+              Developed by {BRAND.owner} ({BRAND.titleName}) · {BRAND.locationLine}
             </p>
           </RevealBlock>
 

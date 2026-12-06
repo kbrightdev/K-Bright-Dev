@@ -156,7 +156,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {SERVICES.map((service, idx) => (
-              <RevealBlock key={service.number} delay={idx * 0.08} className="h-full">
+              <RevealBlock key={service.id} delay={idx * 0.08} className="h-full">
                 <TiltSpotlightCard
                   spotlightColor="rgba(116, 1, 23, 0.22)"
                   tiltMax={2.4}

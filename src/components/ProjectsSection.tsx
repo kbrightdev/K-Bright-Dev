@@ -72,12 +72,6 @@ function ChapterTriggerCard({
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-dusty-blush">
-          <span className="font-display text-xl tracking-[0.04em] tabular-nums text-soft-rose leading-none">
-            0{index + 1}
-          </span>
-          <span aria-hidden="true" className="text-muted-rose">
-            ·
-          </span>
           <span className="uppercase tracking-[0.08em]">{project.category}</span>
           <span aria-hidden="true" className="text-muted-rose">
             ·
@@ -174,7 +168,6 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-10 sm:space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHeading
-            index="03"
             eyebrow="Selected Case Studies"
             title="Shopify Stores Built To Make An Impact."
             description="Inspect six conversion-focused Shopify OS 2.0 storefronts, custom Liquid portals, and DTC brand launches engineered by Pelumi Babalola at K Bright."
@@ -230,28 +223,24 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                 className="rounded-xl border border-muted-rose/35 glass-card p-5 shadow-[0_32px_72px_-30px_rgba(0,0,0,0.94)]"
               >
                 {/* Interactive Chapter Switcher Header */}
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-subtle-border">
-                  <div className="flex items-center gap-1.5 bg-near-black/75 p-1 rounded-lg border border-subtle-border">
+                <div className="flex items-center justify-between gap-3 pb-4 border-b border-subtle-border">
+                  <div className="flex flex-wrap items-center gap-1 bg-near-black/75 p-1 rounded-lg border border-subtle-border">
                     {filteredProjects.map((proj, idx) => (
                       <button
                         key={proj.id}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         data-cursor-text="Preview"
-                        className={`px-3 py-1.5 text-xs font-semibold tabular-nums rounded-md transition-colors cursor-pointer ${
+                        className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                           safeActiveIndex === idx
                             ? 'bg-wine-red text-warm-ivory shadow-sm'
                             : 'text-muted-text hover:text-warm-ivory'
                         }`}
                       >
-                        0{idx + 1}
+                        {proj.shortLabel}
                       </button>
                     ))}
                   </div>
-
-                  <span className="text-xs font-medium text-muted-text truncate">
-                    {currentProject.category}
-                  </span>
 
                   <button
                     type="button"
@@ -340,8 +329,8 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
                           {currentProject.metrics.join(' · ')}
                         </p>
                       </div>
-                      <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums shrink-0">
-                        0{safeActiveIndex + 1} / 0{filteredProjects.length}
+                      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-dusty-blush tabular-nums shrink-0 pt-1">
+                        {currentProject.year}
                       </span>
                     </div>
 
@@ -406,7 +395,7 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
 
         {/* MOBILE & TABLET: Lightweight Responsive Alternating Showcase */}
         <div className="lg:hidden space-y-8">
-          {filteredProjects.map((project, index) => {
+          {filteredProjects.map((project) => {
             const hasImageError = failedImages[project.id];
 
             return (
@@ -460,12 +449,6 @@ export function ProjectsSection({ onRequestSimilar, onNavigate }: ProjectsSectio
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-dusty-blush">
-                        <span className="font-display text-lg tracking-[0.04em] tabular-nums text-soft-rose leading-none">
-                          0{index + 1}
-                        </span>
-                        <span aria-hidden="true" className="text-muted-rose">
-                          ·
-                        </span>
                         <span className="uppercase tracking-[0.08em]">{project.category}</span>
                         <span aria-hidden="true" className="text-muted-rose">
                           ·

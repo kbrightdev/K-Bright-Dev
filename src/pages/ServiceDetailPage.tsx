@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2 } from 'lucide-react';
 import { BRAND } from '../data/portfolioData';
 import { SEO_ROUTES, type ServicePageDetail } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -115,10 +115,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                   className="rounded-xl border border-subtle-border hover:border-muted-rose/65 glass-card p-7 transition-colors"
                 >
                   <div>
-                    <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums leading-none">
-                      0{idx + 1}
+                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-muted-rose/45 bg-deep-burgundy text-soft-rose">
+                      <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-3 text-2xl font-medium tracking-tight leading-snug text-warm-ivory">
+                    <h3 className="mt-4 text-2xl font-medium tracking-tight leading-snug text-warm-ivory">
                       {cap.heading}
                     </h3>
                     <p className="mt-2.5 text-base leading-relaxed font-normal text-secondary-light">

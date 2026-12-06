@@ -1,7 +1,9 @@
-import { Globe2 } from 'lucide-react';
+import { Award, Clock, Gauge, Globe2, ShoppingBag } from 'lucide-react';
 import { GLOBAL_REACH_DATA, TRACK_RECORD_ITEMS } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 import { RevealBlock, TiltSpotlightCard } from './motion/MotionPrimitives';
+
+const TRACK_RECORD_ICONS = [ShoppingBag, Gauge, Award, Clock];
 
 export function TrackRecordSection() {
   return (
@@ -18,7 +20,6 @@ export function TrackRecordSection() {
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="04"
           eyebrow="Proven Track Record"
           title="Conversion-engineered Shopify builds backed by measurable outcomes."
           description="Every engagement combines disciplined Shopify OS 2.0 architecture, Core Web Vitals speed optimization, and transparent cross-timezone delivery."
@@ -26,34 +27,36 @@ export function TrackRecordSection() {
 
         {/* 4 Proven Track Record KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TRACK_RECORD_ITEMS.map((item, idx) => (
-            <RevealBlock key={item.number} delay={idx * 0.08} className="h-full">
-              <TiltSpotlightCard
-                spotlightColor="rgba(116, 1, 23, 0.24)"
-                tiltMax={2.6}
-                className="h-full rounded-xl border border-subtle-border hover:border-muted-rose/65 glass-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-subtle-border">
-                    <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums leading-none">
-                      {item.number}
-                    </span>
-                    <span aria-hidden="true" className="w-6 h-px bg-wine-red/70" />
-                  </div>
+          {TRACK_RECORD_ITEMS.map((item, idx) => {
+            const Icon = TRACK_RECORD_ICONS[idx] ?? ShoppingBag;
+            return (
+              <RevealBlock key={item.id} delay={idx * 0.08} className="h-full">
+                <TiltSpotlightCard
+                  spotlightColor="rgba(116, 1, 23, 0.24)"
+                  tiltMax={2.6}
+                  className="h-full rounded-xl border border-subtle-border hover:border-muted-rose/65 glass-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
+                >
+                  <div>
+                    <div className="flex items-center pb-4 border-b border-subtle-border">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-muted-rose/45 bg-deep-burgundy text-soft-rose">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
 
-                  <p className="mt-5 font-display text-5xl tracking-[0.03em] text-warm-ivory tabular-nums leading-none">
-                    {item.value}
-                  </p>
-                  <h3 className="mt-3 text-xl font-medium tracking-tight text-soft-rose">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-[1.65] font-normal text-secondary-light">
-                    {item.description}
-                  </p>
-                </div>
-              </TiltSpotlightCard>
-            </RevealBlock>
-          ))}
+                    <p className="mt-5 font-display text-5xl tracking-[0.03em] text-warm-ivory tabular-nums leading-none">
+                      {item.value}
+                    </p>
+                    <h3 className="mt-3 text-xl font-medium tracking-tight text-soft-rose">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-[1.65] font-normal text-secondary-light">
+                      {item.description}
+                    </p>
+                  </div>
+                </TiltSpotlightCard>
+              </RevealBlock>
+            );
+          })}
         </div>
 
         {/* Global Reach Glass-Burgundy Showcase */}

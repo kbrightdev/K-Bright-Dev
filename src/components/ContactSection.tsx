@@ -25,6 +25,8 @@ import {
   RevealBlock,
 } from './motion/MotionPrimitives';
 
+const WHY_BOOK_ICONS = [Calendar, MessageCircle, ShieldCheck];
+
 interface ContactSectionProps {
   selectedPackageName: string;
   inquiryContextNote: string;
@@ -352,7 +354,6 @@ export function ContactSection({
           {/* Left Column: Why Book Directly + Direct Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <SectionHeading
-              index="10"
               eyebrow="Direct Online Booking"
               title="Book Your Shopify Project Directly Online."
               description="No endless back-and-forth emails. Select your Shopify service, pick a date and time slot that fits your schedule, and lock in your project kickoff with Pelumi Babalola (K Bright)."
@@ -364,22 +365,25 @@ export function ContactSection({
                 Why Book Directly
               </p>
               <div className="space-y-3.5">
-                {BOOKING_WHY_ITEMS.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-subtle-border glass-card p-4 sm:p-5 flex items-start gap-3.5"
-                  >
-                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-deep-burgundy border border-wine-red text-xs font-display tracking-wider text-warm-ivory shrink-0 mt-0.5 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-semibold text-warm-ivory">{item.title}</h3>
-                      <p className="mt-1 text-xs sm:text-sm leading-relaxed text-secondary-light">
-                        {item.description}
-                      </p>
+                {BOOKING_WHY_ITEMS.map((item, idx) => {
+                  const Icon = WHY_BOOK_ICONS[idx] ?? ShieldCheck;
+                  return (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-subtle-border glass-card p-4 sm:p-5 flex items-start gap-3.5"
+                    >
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-deep-burgundy border border-wine-red text-soft-rose shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-warm-ivory">{item.title}</h3>
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-secondary-light">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </RevealBlock>
 
@@ -582,11 +586,11 @@ export function ContactSection({
                       ) : null}
                     </AnimatePresence>
 
-                    {/* STEP 1: Select Shopify Service */}
+                    {/* Select Shopify Service */}
                     <div className="space-y-3.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold uppercase tracking-[0.12em] text-dusty-blush">
-                          Step 1 · Select Your Shopify Service
+                          Select Your Shopify Service
                         </span>
                         <span className="text-xs text-muted-text tabular-nums">5 Options</span>
                       </div>
@@ -648,10 +652,10 @@ export function ContactSection({
                       </div>
                     </div>
 
-                    {/* STEP 2: Pick Kickoff Date & Time Slot */}
+                    {/* Pick Kickoff Date & Time Slot */}
                     <div className="space-y-4 pt-6 border-t border-subtle-border">
                       <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-dusty-blush">
-                        Step 2 · Pick Kickoff Date &amp; Time Slot
+                        Pick Kickoff Date &amp; Time Slot
                       </span>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -710,10 +714,10 @@ export function ContactSection({
                       </div>
                     </div>
 
-                    {/* STEP 3: Project & Client Details */}
+                    {/* Project & Client Details */}
                     <div className="space-y-5 pt-6 border-t border-subtle-border">
                       <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-dusty-blush">
-                        Step 3 · Your Details &amp; Project Objectives
+                        Your Details &amp; Project Objectives
                       </span>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

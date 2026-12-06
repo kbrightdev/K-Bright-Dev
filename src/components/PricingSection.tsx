@@ -25,7 +25,6 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="06"
           eyebrow="Transparent Pricing Plans"
           title="Simple, Transparent Shopify Investment Plans."
           description="Fixed project rates with clear milestones. Every plan includes full theme ownership, mobile-first UX, conversion strategy, and post-launch support."
@@ -51,11 +50,11 @@ export function PricingSection({ onSelectPackage }: PricingSectionProps) {
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span
-                        className={`text-xs font-semibold uppercase tracking-[0.1em] tabular-nums ${
+                        className={`text-xs font-semibold uppercase tracking-[0.1em] ${
                           isFeatured ? 'text-dusty-blush' : 'text-muted-text'
                         }`}
                       >
-                        Plan {pkg.tierNumber}
+                        {pkg.tierLabel}
                       </span>
                       {isFeatured ? (
                         <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-soft-rose">

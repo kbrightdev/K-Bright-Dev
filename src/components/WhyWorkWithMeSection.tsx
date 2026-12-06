@@ -1,4 +1,4 @@
-import { Check, Minus } from 'lucide-react';
+import { Check, Compass, Layers, Minus, ShieldCheck, TrendingUp } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { COMPARISON_ROWS, STRATEGIC_IMPACT_DATA } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
@@ -8,6 +8,8 @@ import {
   ScrollZoomFrame,
   TiltSpotlightCard,
 } from './motion/MotionPrimitives';
+
+const PILLAR_ICONS = [ShieldCheck, Compass, TrendingUp, Layers];
 
 export function WhyWorkWithMeSection() {
   const prefersReduced = useReducedMotion();
@@ -19,7 +21,6 @@ export function WhyWorkWithMeSection() {
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="05"
           eyebrow={STRATEGIC_IMPACT_DATA.eyebrow}
           title={STRATEGIC_IMPACT_DATA.headline}
           description={STRATEGIC_IMPACT_DATA.description}
@@ -27,30 +28,32 @@ export function WhyWorkWithMeSection() {
 
         {/* 4 Dark-Mode Strategic Impact Pillar Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STRATEGIC_IMPACT_DATA.pillars.map((item, idx) => (
-            <RevealBlock key={item.id} delay={idx * 0.08} className="h-full">
-              <TiltSpotlightCard
-                spotlightColor="rgba(116, 1, 23, 0.24)"
-                tiltMax={2.4}
-                className="h-full rounded-xl border border-subtle-border hover:border-muted-rose/65 glass-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-subtle-border">
-                    <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums leading-none">
-                      {item.number}
-                    </span>
-                    <span aria-hidden="true" className="w-6 h-px bg-wine-red/70" />
+          {STRATEGIC_IMPACT_DATA.pillars.map((item, idx) => {
+            const Icon = PILLAR_ICONS[idx] ?? ShieldCheck;
+            return (
+              <RevealBlock key={item.id} delay={idx * 0.08} className="h-full">
+                <TiltSpotlightCard
+                  spotlightColor="rgba(116, 1, 23, 0.24)"
+                  tiltMax={2.4}
+                  className="h-full rounded-xl border border-subtle-border hover:border-muted-rose/65 glass-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
+                >
+                  <div>
+                    <div className="flex items-center pb-4 border-b border-subtle-border">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-muted-rose/45 bg-deep-burgundy text-soft-rose">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight leading-snug text-warm-ivory">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-[1.68] font-normal text-secondary-light">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 text-xl font-semibold tracking-tight leading-snug text-warm-ivory">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-[1.68] font-normal text-secondary-light">
-                    {item.description}
-                  </p>
-                </div>
-              </TiltSpotlightCard>
-            </RevealBlock>
-          ))}
+                </TiltSpotlightCard>
+              </RevealBlock>
+            );
+          })}
         </div>
 
         {/* Mobile Comparison Cards (Zero Horizontal Scroll, Dark Mode) */}

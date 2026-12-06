@@ -33,10 +33,9 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 space-y-14">
         <SectionHeading
-          index="02"
           eyebrow="More About Me · Services"
           title="Shopify Storefronts Built For Revenue Growth."
-          description="Every storefront is engineered around brand trust, fast load speeds, and effortless shopper conversion—handled directly by Pelumi Babalola at K Bright for clients worldwide."
+          description="Every storefront is engineered around brand trust, fast load speeds, and effortless shopper conversion, handled directly by Pelumi Babalola at K Bright for clients worldwide."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
@@ -44,7 +43,7 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
             const Icon = SERVICE_ICONS[index] ?? Code2;
 
             return (
-              <RevealBlock key={service.number} delay={index * 0.08} className="h-full">
+              <RevealBlock key={service.id} delay={index * 0.08} className="h-full">
                 <TiltSpotlightCard
                   spotlightColor="rgba(116, 1, 23, 0.24)"
                   tiltMax={2.8}
@@ -52,13 +51,8 @@ export function ServicesSection({ onInquireService, onNavigate }: ServicesSectio
                 >
                   <div data-cursor-text="Services">
                     <div className="flex items-center justify-between gap-4 pb-6 border-b border-subtle-border">
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-10 h-10 rounded-lg border border-muted-rose/50 bg-deep-burgundy flex items-center justify-center text-soft-rose group-hover:bg-wine-red group-hover:border-wine-red group-hover:scale-105 transition-all duration-200 shadow-[0_8px_18px_-8px_rgba(116,1,23,0.7)]">
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <span className="font-display text-2xl tracking-[0.04em] text-dusty-blush tabular-nums leading-none">
-                          {service.number}
-                        </span>
+                      <div className="w-10 h-10 rounded-lg border border-muted-rose/50 bg-deep-burgundy flex items-center justify-center text-soft-rose group-hover:bg-wine-red group-hover:border-wine-red group-hover:scale-105 transition-all duration-200 shadow-[0_8px_18px_-8px_rgba(116,1,23,0.7)]">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <span className="text-xs font-semibold uppercase tracking-[0.08em] text-soft-rose tabular-nums">
                         {service.timeline}

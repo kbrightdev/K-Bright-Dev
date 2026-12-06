@@ -36,7 +36,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 {BRAND.name}
               </a>
               <p className="text-sm text-secondary-light max-w-sm leading-relaxed">
-                {BRAND.owner} — {BRAND.role}. {BRAND.locationLine}
+                {BRAND.owner} · {BRAND.role}. {BRAND.locationLine}
               </p>
             </div>
 
@@ -133,7 +133,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs text-muted-text">
-            © 2026 {BRAND.titleName} — {BRAND.owner}. All Rights Reserved.
+            © 2026 {BRAND.titleName} · {BRAND.owner}. All Rights Reserved.
           </p>
 
           <button

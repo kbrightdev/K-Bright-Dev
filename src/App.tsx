@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { VideoShowcaseMarquee } from './components/VideoShowcaseMarquee';
 import { StatsStrip } from './components/StatsStrip';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -126,6 +127,7 @@ export default function App() {
         <>
           <Hero onStartProject={scrollToContact} />
           <StatsStrip />
+          <VideoShowcaseMarquee onBookSimilar={handleInquireContext} />
           <AboutSection onNavigate={navigateTo} />
           <ServicesSection
             onInquireService={handleInquireContext}

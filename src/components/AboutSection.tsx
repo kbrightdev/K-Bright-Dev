@@ -39,7 +39,6 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-6">
             <SectionHeading
-              index="01"
               eyebrow="About Me"
               title={ABOUT_CONTENT.headline}
             />
